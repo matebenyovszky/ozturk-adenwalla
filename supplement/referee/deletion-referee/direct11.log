@@ -1,0 +1,24 @@
+  L=60 done, cand=1 MIN=0 t=0s
+  L=72 done, cand=2 MIN=0 t=0s
+  L=90 done, cand=3 MIN=0 t=0s
+  L=96 done, cand=4 MIN=0 t=0s
+  L=108 done, cand=5 MIN=0 t=0s
+  L=120 done, cand=1255 MIN=67 t=2s
+  L=144 done, cand=1575 MIN=78 t=2s
+  L=160 done, cand=1576 MIN=78 t=2s
+  L=192 done, cand=1631 MIN=78 t=2s
+  L=216 done, cand=2585 MIN=103 t=3s
+  L=288 done, cand=10907 MIN=306 t=5s
+  L=384 done, cand=11622 MIN=306 t=5s
+k=11: candidates(F<=k-2, top-power)=11622 MIN=306 MIN with a MIN (k-1)-subset=6 failures=[]
+   (2, 3, 8, 9, 12, 16, 18, 24, 36, 48, 72) successful single deletions: [24, 72]
+   (2, 3, 8, 9, 12, 16, 18, 24, 36, 72, 144) successful single deletions: [72]
+   (2, 3, 8, 9, 12, 18, 24, 36, 48, 72, 144) successful single deletions: [72]
+   (2, 6, 8, 9, 12, 16, 18, 24, 36, 48, 72) successful single deletions: [24, 72]
+   (2, 6, 8, 9, 12, 16, 18, 24, 36, 72, 144) successful single deletions: [72]
+   (2, 6, 8, 9, 12, 18, 24, 36, 48, 72, 144) successful single deletions: [72]
+PASS 14s
+
+real	0m15.076s
+user	0m0.062s
+sys	0m0.093s

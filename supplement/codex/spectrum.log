@@ -1,0 +1,17 @@
+k 1 tested 0 MIN 0 with holes 0
+k 2 tested 0 MIN 0 with holes 0
+k 3 tested 0 MIN 0 with holes 0
+k 4 tested 0 MIN 0 with holes 0
+k 5 tested 1 MIN 1 with holes 0
+k 6 tested 5 MIN 4 with holes 0
+k 7 tested 27 MIN 15 with holes 0
+k 8 tested 192 MIN 65 with holes 0
+k 9 tested 1630 MIN 318 with holes 5
+core (2, 3, 8, 9, 12, 18, 24, 36, 72) extension at 11 smaller tested 2
+core (2, 6, 8, 9, 12, 18, 24, 36, 72) extension at 11 smaller tested 2
+core (2, 3, 4, 9, 16, 18, 24, 36, 48) extension at 13 smaller tested 308
+core (2, 4, 6, 9, 16, 18, 24, 36, 48) extension at 13 smaller tested 308
+core (2, 4, 9, 12, 16, 18, 24, 36, 48) extension at 13 smaller tested 308
+k 11 candidates 11622 MIN within budget 306 rho=9 6 rho=10 0
+k 12 seed, 66 double deletions excluded
+PASS

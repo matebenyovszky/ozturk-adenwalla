@@ -1,0 +1,8 @@
+translation seed MIN subsets [(2, 3, 8, 9, 12, 16, 18, 24, 36, 72, 144), (2, 3, 8, 9, 12, 16, 18, 24, 36, 144), (2, 3, 8, 9, 12, 18, 24, 36, 72)]
+tree seed MIN subsets [(2, 3, 8, 9, 12, 16, 18, 24, 36, 72, 144), (2, 3, 8, 9, 12, 16, 18, 24, 36, 144), (2, 3, 8, 9, 12, 18, 24, 36, 72)]
+cores by size [(1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 5), (10, 53)]
+translation 11 distinct sets tested for single deletion 6 minimum number of successful deletions 1
+tree 11 distinct sets tested for single deletion 6 minimum number of successful deletions 1
+translation 12 distinct sets tested for single deletion 65 minimum number of successful deletions 1
+tree 12 distinct sets tested for single deletion 65 minimum number of successful deletions 1
+PASS

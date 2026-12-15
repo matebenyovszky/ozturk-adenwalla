@@ -1,0 +1,10 @@
+k= 9 sets(F<=k-1)   2827  reducible    862  MIN     0 (equality     0) [MIN decided only for reducible sets]  MIN-but-reducible 0  (7s)
+   k=10 progress 4000/28457 (107s)
+   k=10 progress 8000/28457 (190s)
+   k=10 progress 12000/28457 (256s)
+   k=10 progress 16000/28457 (292s)
+   k=10 progress 20000/28457 (293s)
+   k=10 progress 24000/28457 (294s)
+   k=10 progress 28000/28457 (335s)
+k=10 sets(F<=k-1)  28457  reducible   6826  MIN     0 (equality     0) [MIN decided only for reducible sets]  MIN-but-reducible 0  (347s)
+PASS

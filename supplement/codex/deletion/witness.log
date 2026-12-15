@@ -1,0 +1,15 @@
+period 432 private points by modulus [(2, 2), (3, 15), (8, 17), (9, 37), (12, 11), (16, 67), (18, 7), (24, 5), (27, 31), (36, 13), (54, 103), (144, 283), (216, 175)]
+excluded a MIN reassignment after deleting 2
+excluded a MIN reassignment after deleting 3
+excluded a MIN reassignment after deleting 8
+excluded a MIN reassignment after deleting 9
+excluded a MIN reassignment after deleting 12
+excluded a MIN reassignment after deleting 16
+excluded a MIN reassignment after deleting 18
+excluded a MIN reassignment after deleting 24
+excluded a MIN reassignment after deleting 27
+excluded a MIN reassignment after deleting 36
+excluded a MIN reassignment after deleting 54
+excluded a MIN reassignment after deleting 144
+excluded a MIN reassignment after deleting 216
+PASS

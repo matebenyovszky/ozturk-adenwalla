@@ -1,0 +1,27 @@
+N=12: 1 IRR sets with lcm | N  [0s]
+N=24: 5 IRR sets with lcm | N  [1s]
+N=36: 5 IRR sets with lcm | N  [1s]
+N=48: 16 IRR sets with lcm | N  [4s]
+N=60: 26 IRR sets with lcm | N  [11s]
+N=72: 50 IRR sets with lcm | N  [17s]
+N=96: 42 IRR sets with lcm | N  [23s]
+N=120: 784 IRR sets with lcm | N  [208s]
+N=144: 317 IRR sets with lcm | N  [287s]
+pool size 1125 sizes [5, 6, 7, 8, 9, 10, 11, 12, 13]
+admissible moves: 2090; negative-control moves: 356
+(a) admissible binary moves: 2090; IRR confirmed by both methods: 2090
+(a) IRR sets with even lcm, all with >= 2 rows of full 2-part: 1125
+negative control (v2(e) < v2(N)): 356 moves, 327 give non-IRR sets; the two methods agree on 356/356
+  example: ((2, 3, 6, 8, 9, 12, 18, 72), 18, (2, 3, 4, 6, 8, 9, 12, 36, 72))
+k=5: S_max=4/3  best move -> 17/12  S_max(k+1)=17/12  (attained)
+k=6: S_max=17/12  best move -> 35/24  S_max(k+1)=35/24  (attained)
+k=7: S_max=35/24  best move -> 71/48  S_max(k+1)=14/9
+k=8: S_max=14/9  best move -> 29/18  S_max(k+1)=17/10
+k=9: S_max=17/10  best move -> 9/5  S_max(k+1)=109/60
+k=10: S_max=109/60  best move -> 28/15  S_max(k+1)=28/15  (attained)
+k=11: S_max=28/15  best move -> 227/120  S_max(k+1)=353/180
+k=12: S_max=353/180  best move -> 91/45  S_max(k+1)=91/45  (attained)
+k=13: S_max=91/45  best move -> 739/360  S_max(k+1)=739/360  (attained)
+Ozturk Table 1 is strictly increasing for k = 5..19
+decision engines used (main process only): {'dfs': 1304, 'milp': 3006, 'undecided': 0}
+PASS  (23170.5s)

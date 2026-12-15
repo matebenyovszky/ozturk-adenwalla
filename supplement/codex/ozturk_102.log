@@ -1,0 +1,15 @@
+period 1 available 0 budget 0
+period 2 available 1 budget 1
+period 3 available 1 budget 2
+period 4 available 1 budget 2
+period 6 available 3 budget 3
+period 8 available 2 budget 3
+period 9 available 2 budget 4
+period 12 available 4 budget 4
+period 18 available 5 budget 5
+period 24 available 5 budget 5
+period 36 available 6 budget 6
+period 72 available 8 budget 7
+New rows ((1, 4), (23, 36)) proper cover ((0, 2), (0, 3), (1, 4), (1, 6), (11, 12))
+Small candidates [((2, 3, 4, 6, 12, 16, 48), 12, 2, (1, 3)), ((2, 3, 6, 8, 16, 24, 48), 6, 2, (1, 3)), ((3, 4, 8, 12, 16, 24, 48), 3, 2, (1, 3))]
+PASS

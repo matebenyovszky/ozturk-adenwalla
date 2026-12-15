@@ -1,0 +1,9 @@
+k= 2 sets(F<=k-1)      0  reducible      0  MIN     0 (equality     0)  MIN-but-reducible 0  (0s)
+k= 3 sets(F<=k-1)      0  reducible      0  MIN     0 (equality     0)  MIN-but-reducible 0  (0s)
+k= 4 sets(F<=k-1)      0  reducible      0  MIN     0 (equality     0)  MIN-but-reducible 0  (0s)
+k= 5 sets(F<=k-1)      1  reducible      0  MIN     1 (equality     1)  MIN-but-reducible 0  (0s)
+k= 6 sets(F<=k-1)      7  reducible      2  MIN     4 (equality     4)  MIN-but-reducible 0  (0s)
+k= 7 sets(F<=k-1)     44  reducible     17  MIN    15 (equality    15)  MIN-but-reducible 0  (0s)
+k= 8 sets(F<=k-1)    330  reducible    122  MIN    65 (equality    65)  MIN-but-reducible 0  (1s)
+k= 9 sets(F<=k-1)   2827  reducible    862  MIN   318 (equality   316)  MIN-but-reducible 0  (80s)
+PASS

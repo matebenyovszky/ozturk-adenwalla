@@ -1,0 +1,18 @@
+j=1: candidates(F<=j-1)=0 MIN=0 cores=0 (non-MIN re-decided by point search: 0)  t=0s
+j=2: candidates(F<=j-1)=0 MIN=0 cores=0 (non-MIN re-decided by point search: 0)  t=0s
+j=3: candidates(F<=j-1)=0 MIN=0 cores=0 (non-MIN re-decided by point search: 0)  t=0s
+j=4: candidates(F<=j-1)=0 MIN=0 cores=0 (non-MIN re-decided by point search: 0)  t=0s
+j=5: candidates(F<=j-1)=1 MIN=1 cores=0 (non-MIN re-decided by point search: 0)  t=0s
+j=6: candidates(F<=j-1)=7 MIN=4 cores=0 (non-MIN re-decided by point search: 1)  t=0s
+j=7: candidates(F<=j-1)=44 MIN=15 cores=0 (non-MIN re-decided by point search: 12)  t=0s
+j=8: candidates(F<=j-1)=330 MIN=65 cores=0 (non-MIN re-decided by point search: 127)  t=1s
+j=9: candidates(F<=j-1)=2827 MIN=318 cores=5 (non-MIN re-decided by point search: 1312)  t=18s
+j=10: candidates(F<=j-1)=28457 MIN=2102 cores=53 (non-MIN re-decided by point search: 1561)  t=94s
+cores of size 9: [(2, 3, 8, 9, 12, 18, 24, 36, 72), (2, 6, 8, 9, 12, 18, 24, 36, 72), (2, 3, 4, 9, 16, 18, 24, 36, 48), (2, 4, 6, 9, 16, 18, 24, 36, 48), (2, 4, 9, 12, 16, 18, 24, 36, 48)]
+k=11: distinct MIN supersets of cores = 6; min #successful single deletions = 1; sets with none = []  t=112s
+k=12: distinct MIN supersets of cores = 65; min #successful single deletions = 1; sets with none = []  t=20753s
+PASS
+
+real	345m53.754s
+user	0m0.031s
+sys	0m0.062s

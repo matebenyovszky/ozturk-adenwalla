@@ -1,0 +1,14 @@
+1 0 0 0
+2 0 0 0
+3 0 0 0
+4 0 0 0
+5 1 1 0
+6 7 4 0
+7 44 15 0
+8 330 65 0
+9 2827 318 5
+k=11 containing a core of size 9 6
+10 28457 2102 53
+k=11 containing a core of size 10 6
+k=12 double deletions 66
+PASS

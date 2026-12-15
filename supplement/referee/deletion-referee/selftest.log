@@ -1,0 +1,5 @@
+random cross-check {'sets': 4000, 'min': 297, 'hole': 3351, 'cover': 649, 'naive': 3175} seconds 4.0
+M11 MIN, M11 minus {16,144} covers: ok
+PASS
+cover_row == is_cover_pt and hole witnesses verified on 3000 random sets
+PASS2

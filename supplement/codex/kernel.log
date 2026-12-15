@@ -1,0 +1,5 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Ozturk104.minimal_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ozturk104.covers_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ozturk104.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SplitCore.hit' depends on axioms: [propext, Quot.sound]

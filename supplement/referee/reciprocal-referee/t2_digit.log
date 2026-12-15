@@ -1,0 +1,23 @@
+x=5 pad=0: k=9 N=60 S=1.683333 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (2.6s)
+x=5 pad=1: k=10 N=120 S=1.800000 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (5.9s)
+x=5 pad=2: k=11 N=240 S=1.858333 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (13.1s)
+x=6 pad=0: k=9 N=60 S=1.683333 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (15.2s)
+x=7 pad=0: k=15 N=420 S=2.019048 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (93.0s)
+x=7 pad=1: k=16 N=840 S=2.142857 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (421.3s)
+x=8 pad=0: k=16 N=840 S=2.142857 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (746.1s)
+x=8 pad=1: k=17 N=1680 S=2.204762 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (2008.6s)
+x=9 pad=0: k=18 N=2520 S=2.308730 sum_p H_(p-1)/p part ok; Simpson-obstruction=True IRR(solver+Simpson)=True IRR(no Simpson: DFS+MILP)=True  (14721.0s)
+  k=9: construction S=101/60 <= S_max(k)=17/10 True
+  k=10: construction S=9/5 <= S_max(k)=109/60 True
+  k=15: construction S=212/105 <= S_max(k)=2243/1080 True
+  k=16: construction S=15/7 <= S_max(k)=907/420 True
+  k=18: construction S=2909/1260 <= S_max(k)=2921/1260 True
+neg (i) replace final row 60 by 25: NOT coverable
+neg (ii) final row 12 (proper divisor of N): not IRR
+neg (iii) x=7 with label 14 replaced by 49: NOT coverable
+X=1000: k(x)=76138, k/(x^2/(2 log x))=1.0519, sum H_(p-1)/p - (log x + g loglog x) = -1.3854, first - (0.5 log k + (g+0.5) loglog k) = -1.5886
+X=10000: k(x)=5736306, k/(x^2/(2 log x))=1.0567, sum H_(p-1)/p - (log x + g loglog x) = -1.4082, first - (0.5 log k + (g+0.5) loglog k) = -1.6542
+X=100000: k(x)=454396447, k/(x^2/(2 log x))=1.0463, sum H_(p-1)/p - (log x + g loglog x) = -1.4179, first - (0.5 log k + (g+0.5) loglog k) = -1.6854
+X=1000000: k(x)=37550400756, k/(x^2/(2 log x))=1.0376, sum H_(p-1)/p - (log x + g loglog x) = -1.4214, first - (0.5 log k + (g+0.5) loglog k) = -1.7037
+decision engines used: {'dfs': 22, 'milp': 119, 'undecided': 0}
+PASS (14721.1s)

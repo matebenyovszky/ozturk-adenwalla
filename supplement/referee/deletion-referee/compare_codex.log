@@ -1,0 +1,7 @@
+k=11: referee 6 sets, Codex 6 sets; same labelled sets: True; same successful deletions: True
+  histogram (#successful single deletions: #sets) {1: 4, 2: 2}
+k=12: referee 65 sets, Codex 65 sets; same labelled sets: True; same successful deletions: True
+  histogram (#successful single deletions: #sets) {1: 38, 2: 21, 5: 2, 7: 4}
+AGREE
+cores: referee 58 Codex 58 identical labelled lists: True
+direct12 sets 98 extension 65 subset of direct: True same deletions: True

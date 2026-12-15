@@ -1,0 +1,10 @@
+example: D=(2, 3, 6, 8, 9, 12, 18, 72) irreducible (brute force); split e=18,u=2,h=(1,9) gives (2, 3, 4, 6, 8, 9, 12, 36, 72), reducible
+  delta^1: size 9 irreducible -> split reducible
+  delta^2: size 10 irreducible -> split reducible
+irreducible sets of size <=7: 20 (0s)
+  by size {5: 1, 6: 4, 7: 15}
+split moves with distinct moduli: 1918 (gcd(u,N/e)=1: 1918); non-irreducible results: 0 (1s)
+  irreducibility of split results decided by Simpson certificate: 1918, by brute force: 50
+  certificate cross-checked by brute force on 27 small split results
+Astra's three N=48 candidates confirmed not irreducible
+PASS

@@ -1,0 +1,1151 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Moduli of minimal covering systems need not form irreducible covering sets},pdfauthor={Máté Benyovszky},pdfsubject={Covering systems and irreducibility}}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\lcm}{lcm}
+
+\title[Minimal covering systems and irreducible covering sets]{Moduli of minimal covering systems need not form irreducible covering sets:\\ the threshold is eleven moduli}
+\author{M\'at\'e Benyovszky}
+\urladdr{\href{https://orcid.org/0009-0001-5301-6140}{https://orcid.org/0009-0001-5301-6140}}
+\date{15 December 2026}
+
+\begin{document}\raggedbottom
+
+\begin{abstract}
+A finite set $M$ of integers greater than $1$ is an \emph{irreducible covering set} if some
+choice of one residue class modulo each $m\in M$ covers $\Z$, while no proper subset of $M$
+covers $\Z$ for any choice of residues. Every irreducible covering set is the set of moduli
+of a minimal covering system with distinct moduli. Öztürk asked whether the converse holds,
+and showed that it does for at most nine moduli. We show that the converse holds for every set
+of at most ten moduli and fails for every size $k\ge 11$. The counterexample at $k=11$ has
+least common multiple $144$; it is verified by hand, by computer and in the Lean proof
+assistant. More precisely, let $\rho(M)$ be the least size of a subset of $M$ that covers $\Z$
+after reassigning residues. Over minimal sets of $k$ moduli, $\rho$ takes only the value $k$ for
+$5\le k\le 10$, the values $9$ and $11$ for $k=11$, and every value from $9$ to $k$ for $k\ge12$;
+exactly six sets of eleven moduli separate the two notions. The proofs combine a digit-matching
+form of the Jenkin--Simpson inequality with exhaustive searches carried out independently.
+We also answer Öztürk's question on a split operation: for fixed $u$ and $w=\lcm(M)/e$ the split
+of $e$ into $u$ rows is guaranteed to preserve irreducibility exactly when $\gcd(u,w)=1$, and
+for binary splits we determine the possible sizes of the smallest surviving subcover.
+The same splits answer a question of Adenwalla: there are minimal, non-irreducible sets of $k$
+moduli from which no single modulus can be removed leaving the moduli of a minimal covering
+system, for every $k\ge13$ and for no $k\le12$.
+For binary splits the smallest input size admitting a reducible output is eight.
+We also give an alternative derivation of a previously announced lower bound
+for reciprocal sums at every sufficiently large size and an elementary estimate
+$S_{\max}(k)\ge\tfrac12\log k-0.66$ for every $k\ge 5$.
+
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{covering system} is a finite family of congruences $x\equiv a_i\pmod{m_i}$ whose union
+is $\Z$. It is \emph{minimal} if no single congruence can be deleted, that is, every congruence
+covers some integer covered by no other one (a \emph{private point}). Following Erdős and Graham
+(Erdős Problem \#1189, \cite{EP1189}) one also works at the level of the moduli.
+
+\begin{definition}
+Let $M$ be a finite set of integers greater than $1$.
+\begin{enumerate}
+\item $M$ is a \emph{covering set} if some choice of residues $a_m \pmod m$, $m\in M$, covers $\Z$.
+\item $M$ is \emph{irreducible} (IRR) if it is a covering set and no proper subset of $M$ is a
+covering set, the residues being chosen afresh for each subset.
+\item $M$ is \emph{minimal} (MIN) if for some choice of residues the congruences
+$x\equiv a_m\pmod m$, $m\in M$, form a minimal covering system.
+\end{enumerate}
+\end{definition}
+
+If $M$ is IRR, then any covering choice of residues is minimal, so IRR implies MIN. The problem
+page \cite{EP1189} notes that the converse need not hold (``not necessarily vice versa''),
+and Öztürk \cite{Oz} states that the two notions are related in one direction only, proves that
+they coincide for $|M|\le 9$ (Proposition~9.2 of \cite{Oz}) and asks whether they always
+coincide (Problem~10.4 of \cite{Oz}). See also \cite[Remark~3.2]{PP}.
+We determine the first size at which these notions differ.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge1$.
+\begin{enumerate}
+\item If $k\le 10$, every MIN set of $k$ moduli is IRR.
+\item If $k\ge 11$, there is a MIN set of $k$ moduli that is not IRR.
+\end{enumerate}
+\end{theorem}
+
+For a covering set $M$ let $\rho(M)$ be the least size of a subset of $M$ that is a covering
+set; thus $M$ is IRR exactly when $\rho(M)=|M|$, and $|M|-\rho(M)$ is the largest number of
+moduli that can be deleted if the remaining residues may be chosen afresh.
+
+\begin{theorem}\label{thm:spectrum}
+Let $\mathcal S_k=\{\rho(M): M \text{ MIN},\ |M|=k\}$. Then $\mathcal S_k=\emptyset$ for $k\le4$,
+$\mathcal S_k=\{k\}$ for $5\le k\le10$, $\mathcal S_{11}=\{9,11\}$ and
+$\mathcal S_k=\{9,10,\dots,k\}$ for every $k\ge12$. Exactly six MIN sets of size $11$ are not IRR.
+Exactly five sets of nine moduli occur as covering proper subsets of MIN sets (of any size),
+namely
+\[
+\{2,3,8,9,12,18,24,36,72\},\ \{2,6,8,9,12,18,24,36,72\},
+\]
+which occur in MIN sets of every size $k\ge11$ and of no size $k\le 10$, and
+\[
+\{2,3,4,9,16,18,24,36,48\},\ \{2,4,6,9,16,18,24,36,48\},\ \{2,4,9,12,16,18,24,36,48\},
+\]
+which occur in MIN sets of every size $k\ge13$ and of no size $k\le12$.
+\end{theorem}
+
+In particular a minimal covering system with $k\ge11$ distinct moduli always needs at least
+nine of its moduli after reassignment, and this is attained for every $k\ge 11$.
+
+Section~\ref{sec:split} answers Öztürk's Problem~10.2 on the generalised split move: the answer
+is negative in general, and Theorem~\ref{thm:split} identifies $\gcd(u,N/e)=1$ as the exact
+condition. Section~\ref{sec:delete} uses the same splits to answer a question of
+Adenwalla~\cite{Ad}: from a minimal, non-irreducible set of $k\ge13$ moduli it may be impossible
+to remove one modulus and keep the moduli of a minimal covering system, and $13$ is the least such
+size (Theorem~\ref{thm:deletion}). Section~\ref{sec:liminf} gives a short derivation
+of a consequence of the earlier manuscript~\cite{PR}. We combine a binary split
+with the digit frame of~\cite{PP}. The asymptotic conclusion, including the
+second-order term, was already stated in~\cite{PR}.
+
+Throughout, for a set $M$ of moduli write $N=\lcm M$, $k=|M|$ and
+\[
+F(N)=\sum_{p^a\,\Vert\,N} a\,(p-1).
+\]
+
+\section{Methodology}\label{sec:method}
+The results of this paper were obtained by AI systems working under the author's direction, as
+part of a study of AI-driven mathematical research. Two systems were used: OpenAI Codex
+(Astra) and Anthropic Claude (Claude Opus~5.5, model \texttt{claude-opus-5-5}). AI involvement in
+each result is as follows.
+\begin{itemize}
+\item Theorems~\ref{thm:main}, \ref{thm:spectrum}, \ref{thm:split} and~\ref{thm:binary}: Codex
+found the statements, constructed the examples, wrote the proofs and wrote the search programs.
+Claude then refereed each result separately, reading Codex's proofs and code. It reconstructed the arguments, wrote
+its own search programs sharing no code with Codex's, and ran positive and negative controls.
+\item For Propositions~\ref{prop:monotone} and~\ref{prop:frame} and Theorem~\ref{thm:liminf},
+Codex supplied the argument used here, adapting the digit frame of~\cite{PP}.
+The earlier manuscripts~\cite{PR,PS} were identified during the subsequent literature
+check. We claim no priority for the asymptotic bound or the prime split. A separate
+Claude instance, which had not worked on them, refereed them with its own programs: every admissible binary move on
+$1125$ IRR sets, decided by two procedures, and the sets $M_x$ for $x=5,7,8,9$, decided by two
+procedures of one program. Codex checked $M_x$ for $x=5,7,8,9$ by an exact count based on the
+Jenkin--Simpson inequality. These computations are auxiliary; the proofs do not use them. An
+earlier proof of the lower limit by Claude, which filled the gaps of Öztürk's ladder, was refereed
+in the same way and is superseded by this shorter one.
+\item Remark~\ref{rem:explicit}: Claude found the argument; Codex sharpened the choice of $x$
+and checked the proof. The inequality $\sum_{m\in M_x}1/m\ge\log x-1+1/x$ and $k(x)\le k$ were
+also checked numerically for $5\le x\le3000$ and $9\le k<2\cdot10^5$.
+\item Lemma~\ref{lem:block} and Theorem~\ref{thm:deletion}: Codex found the statements, the
+example and the proofs and wrote \texttt{deletion.py} and \texttt{witness.py}. A separate Claude
+instance, which had not worked on them, refereed them with its own programs sharing no code with Codex's
+(\texttt{m11\_family.py} and the direct enumeration of all MIN sets of sizes $11$ and $12$).
+\item Lean: Codex wrote the formal proofs of Example~\ref{ex:11} and of the congruence step in
+the proof of Theorem~\ref{thm:split}(2), and a larger development that covers the results listed in
+Remark~\ref{rem:lean}. Claude rebuilt that development from scratch with the pinned versions,
+replayed every module with the kernel checker, and compared each formal statement with the paper.
+The remaining arguments are verified by the human-readable proofs and the computations of
+Section~\ref{sec:comp}.
+\item Claude drafted the text. Codex reviewed parts of it and revised the attribution
+and the account of the supplementary material. The statements of Öztürk's
+problems were checked against the preprint~\cite{Oz}.
+
+\end{itemize}
+The accompanying supplement contains the programs, logs, Lean sources and
+extracts from review reports listed in Section~\ref{sec:comp}. The identifier is
+\url{https://doi.org/10.5281/zenodo.25182508}.
+
+The author directed the work and takes responsibility for the paper, but has not checked every
+proof step and computation personally. The verification consists of the cross-checks described
+above: every result was refereed by a system other than the one that produced it, with
+independent programs and with positive and negative controls, and the parts named above are
+checked in Lean.
+
+\section{Digits, slots and the Jenkin--Simpson inequality}
+
+By the Chinese remainder theorem, $\Z/N\Z\cong\prod_{p\mid N}\Z/p^{v_p(N)}\Z$, and we write each
+factor in base $p$. This gives \emph{digit positions} $(p,e)$, $1\le e\le v_p(N)$, each taking $p$
+values. A congruence modulo $m\mid N$ prescribes exactly the digits $(p,e)$ with $e\le v_p(m)$;
+we say that it \emph{tests} these positions. Give each position $(p,e)$ exactly $p-1$ \emph{slots}.
+For a set $J$ of positions let $w(J)$ be its number of slots, and let $R(J)$ be the set of
+congruences testing at least one position in $J$. Note that $w(\text{all positions})=F(N)$.
+
+\begin{lemma}[Digit matching]\label{lem:digit}
+In a minimal covering system whose moduli have least common multiple $N$, every nonempty set
+$J$ of positions satisfies $|R(J)|\ge w(J)+1$.
+\end{lemma}
+
+\begin{proof}
+Suppose not, and take $J$ inclusion-minimal with $|R(J)|\le w(J)$. We first match each row of
+$R(J)$ to a distinct slot of a position in $J$ that it tests, using Hall's theorem. Let
+$V\subseteq R(J)$, and let $T\subseteq J$ be the set of positions in $J$ tested by $V$. If $T=J$,
+then $|V|\le|R(J)|\le w(J)=w(T)$. If $T\ne J$, then the rows of $R(J\setminus T)$ lie in $R(J)$
+and are disjoint from $V$, and by minimality of $J$ there are more than $w(J\setminus T)$ of them.
+Hence $|V|<w(J)-w(J\setminus T)=w(T)$. In either case Hall's condition holds.
+
+At each position $(p,e)\in J$ at most $p-1$ rows are matched, each prescribing one value of that
+digit, so some value is prescribed by none of them; fix the digits in $J$ to such values. Then no
+row of $R(J)$ covers any integer with these digits. The rows outside $R(J)$ do not test $J$, so
+they must cover all integers with these digits, hence all of $\Z$. Since $R(J)\neq\emptyset$
+(every position of $N$ is tested by a row whose modulus has full $p$-valuation), this contradicts
+minimality.
+\end{proof}
+
+Taking $J$ to be all positions gives the Jenkin--Simpson inequality $k\ge F(N)+1$ for minimal
+covering systems \cite{Si,JS}. Taking $J=\{(p,v_p(N))\}$ shows that each $p^{v_p(N)}$ divides at
+least $p$ of the moduli.
+
+\begin{lemma}[Equality case]\label{lem:equality}
+If $M$ is MIN and $|M|=F(\lcm M)+1$, then $M$ is IRR.
+\end{lemma}
+
+\begin{proof}
+Fix a minimal covering system on $M$ and delete one row $r$. For any set $\Sigma$ of slots,
+supported on a set $J$ of positions, the remaining rows include at least $|R(J)|-1\ge w(J)\ge|\Sigma|$
+rows testing a position of $J$, by Lemma~\ref{lem:digit}. By Hall's theorem all $F(N)=|M|-1$
+slots can be matched to distinct rows of $M\setminus\{r\}$, each testing the position of its slot.
+
+Now let $S\subsetneq M$ and choose $r\notin S$. Restricting the matching to $S$ shows
+$|S|\le F(\lcm S)$, because each row of $S$ is matched to a slot of a position of $\lcm S$. If
+some proper subset of $M$ covered $\Z$ for some residues, deleting redundant congruences would
+give a minimal covering system on some $S\subsetneq M$, and Lemma~\ref{lem:digit} would give
+$|S|\ge F(\lcm S)+1$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:slack}
+If $M$ is MIN but not IRR, then $F(\lcm M)\le |M|-2$.
+\end{corollary}
+
+\section{The example at eleven moduli and the extension to all \texorpdfstring{$k\ge 11$}{k at least 11}}
+
+\begin{example}\label{ex:11}
+Consider the eleven congruences (residue $a$ modulo $m$) in Table~\ref{tab:11}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+$m$ & 2 & 3 & 8 & 9 & 12 & 18 & 24 & 36 & 72 & 16 & 144\\
+$a$ & 0 & 0 & 1 & 1 & 11 & 7 & 5 & 13 & 31 & 3 & 139\\
+private point & 2 & 15 & 17 & 37 & 11 & 7 & 5 & 13 & 31 & 67 & 139\\
+\bottomrule
+\end{tabular}
+\caption{A minimal covering system with eleven distinct moduli and $\lcm=144$.}
+\label{tab:11}
+\end{table}
+
+The first nine congruences cover every residue modulo $72$ except $67$. Its two lifts $67$ and
+$139$ modulo $144$ are covered by the last two congruences, so the system covers $\Z$. Each listed
+point is covered only by its own congruence, so the system is minimal and the set
+\[
+M_{11}=\{2,3,8,9,12,16,18,24,36,72,144\}
+\]
+is MIN. On the other hand, exchanging the residues on $36$ and $72$ gives the nine congruences
+\[
+0\ (2),\ 0\ (3),\ 1\ (8),\ 1\ (9),\ 11\ (12),\ 7\ (18),\ 5\ (24),\ 31\ (36),\ 13\ (72),
+\]
+which already cover $\Z$ (check the $72$ residues). So the proper subset $M_{11}\setminus\{16,144\}$ is a
+covering set, and $M_{11}$ is not IRR. Note that $F(144)=4\cdot1+2\cdot2=8=|M_{11}|-3$.
+\end{example}
+
+\begin{lemma}[Doubling]\label{lem:delta}
+For a set $M$ of moduli let $\delta M=\{2\}\cup\{2m:m\in M\}$. If $M$ is MIN but not IRR, so is
+$\delta M$, and $|\delta M|=|M|+1$.
+\end{lemma}
+
+\begin{proof}
+The moduli $2m$ are distinct and differ from $2$ because $m>1$. Replace each congruence
+$x\equiv a\pmod m$ by $x\equiv 2a+1\pmod{2m}$ and add $x\equiv0\pmod 2$. The new congruences
+cover the even integers by the first one and the odd integers $2y+1$ exactly when the old ones
+cover $y$. A private point $y$ of an old congruence gives the private point $2y+1$, and $0$ is a
+private point of the new congruence modulo $2$. If a proper subset $S\subsetneq M$ covers with some
+residues, the same construction applied to $S$ shows that $\delta S\subsetneq\delta M$ covers.
+\end{proof}
+
+Example~\ref{ex:11} and Lemma~\ref{lem:delta} prove part~(2) of Theorem~\ref{thm:main}.
+
+\section{Proof of part (1): the finite search}
+
+Let $M$ be MIN but not IRR with $k=|M|\le10$, and put $N=\lcm M$. By Corollary~\ref{cor:slack},
+$F(N)\le k-2\le 8$. Every prime $p\mid N$ therefore has $p-1\le 8$, so $p\in\{2,3,5,7\}$, and
+since $p\le 2^{p-1}$ we get $N\le 2^{F(N)}\le 2^{k-2}$. So $M$ is a $k$-subset of the divisors
+greater than $1$ of some $N\le 2^{k-2}$ with $F(N)\le k-2$ and $\lcm M=N$. For each such candidate
+it remains to decide (a) whether $M$ is MIN and, if so, (b) whether some $(k-1)$-subset of $M$ is a
+covering set. (Any covering proper subset extends to a covering $(k-1)$-subset.) Both questions
+are finite: residues may be taken modulo $N$, and coverage is decided on $\Z/N\Z$.
+
+We carried out this decision in three independent ways, written by different agents and using
+different algorithms:
+\begin{enumerate}
+\item a row-ordered depth-first search that uses translation symmetry to pin the residue of each
+modulus $m$ to $[0,\gcd(L,m))$, where $L$ is the lcm of the earlier moduli, together with the
+necessary condition that each $p^{v_p(N)}$ divides at least $p$ moduli;
+\item a row-ordered search with bit masks that pins only the first residue and uses no
+divisibility filter;
+\item a point-driven search: repeatedly take the least uncovered residue and branch on which unused
+modulus covers it (its residue is then forced), with canonical tie-breaking. This search uses no
+divisibility filter.
+\end{enumerate}
+All three return the counts in Table~\ref{tab:counts}, and in no case is a MIN set reducible.
+This proves part~(1).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$k$ & candidate sets with $F(N)\le k-2$ & MIN sets & MIN and not IRR\\
+\midrule
+$\le 6$ & 0 & 0 & 0\\
+7 & 1 & 0 & 0\\
+8 & 10 & 0 & 0\\
+9 & 110 & 2 (all with $N=72$) & 0\\
+10 & 1309 & 28 (all with $N=144$) & 0\\
+\bottomrule
+\end{tabular}
+\caption{The exhaustive search behind part (1).}
+\label{tab:counts}
+\end{table}
+
+As a check that does not use Lemma~\ref{lem:equality}, we searched all sets with
+$F(N)\le k-1$, which uses only the Jenkin--Simpson inequality (see Remark~\ref{rem:checks}). We
+also confirmed computationally that every MIN set with $F(N)=k-1$ and $k\le 8$ is IRR, as
+Lemma~\ref{lem:equality} predicts.
+
+\begin{remark}[Formal verification]\label{rem:lean}
+The Lean~4 file \texttt{Ozturk104.lean} (Lean 4.33.1 with Mathlib) defines rows as triples
+(modulus, residue, witness), covering by
+$\forall z\in\Z\ \exists r,\ z \bmod r.d=r.a$, minimality as covering plus a private witness for
+each row, and validity as distinct moduli $>1$ with residues in $[0,d)$. It proves that the
+system of Table~\ref{tab:11} is a valid minimal covering system, and that a list of nine rows
+whose moduli form a proper subset of $M_{11}$ covers $\Z$. The reduction from $\Z$ to $\Z/144\Z$
+is proved inside Lean, the finite checks use \texttt{decide +kernel}, and the axioms used are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The supplement also contains $118$ modules of a larger Lean development by Codex, the import
+closure of the statements below, with the same Lean and Mathlib versions. Its definitions of
+covering, MIN and IRR are those of the introduction, with distinct moduli greater than $1$, and \texttt{Erdos1189.irreducible\_iff} proves that IRR agrees
+with the definition \texttt{IsIrreducibleCoveringSet} of the Formal Conjectures project~\cite{FC}.
+Every module was compiled from scratch and replayed by the kernel checker; the axioms are
+\texttt{propext}, \texttt{Quot.sound} and, in most cases, \texttt{Classical.choice}. The
+following are kernel-checked:
+\begin{itemize}
+\item Theorem~\ref{thm:main}: \texttt{allMinimal\_iff} and \texttt{ozturk104\_iff};
+\item Theorem~\ref{thm:split}: part~(1) by \texttt{splitLower} and \texttt{coprimeSplit}, part~(2)
+by \texttt{shortSplit}, part~(3) by \texttt{SplitEight.counterexample} and \texttt{smallSplit};
+\item Theorem~\ref{thm:binary}: parts~(1), (3) and~(4) by \texttt{partOne}, \texttt{partThree}
+with the range lemmas, and \texttt{partFour}; in part~(2) the seven listed pairs occur;
+\item Lemma~\ref{lem:block}: \texttt{Block.correspondence} and \texttt{Block.order};
+\item Theorem~\ref{thm:deletion}, existence for every $k\ge13$: \texttt{adenwalla};
+\item Propositions~\ref{prop:monotone} and~\ref{prop:frame}: \texttt{increase},
+\texttt{proposition23}, \texttt{monoStrong} and \texttt{proposition24} (for $x\ge4$);
+\item the lower limit $\ge\frac12$ in Theorem~\ref{thm:liminf}, and Remark~\ref{rem:explicit} in
+the stronger form $S_{\max}(k)>\frac12\log k$ for $k\ge5$, whose proof is not reproduced here:
+\texttt{Erdos1189.lowerLimit} and \texttt{Erdos1189.halfLog}.
+\end{itemize}
+Outside this Lean subset are Theorem~\ref{thm:spectrum}, the exclusions in
+Theorem~\ref{thm:binary}(2), the minimality of $13$ in Theorem~\ref{thm:deletion}, the
+second-order term and upper limit in Theorem~\ref{thm:liminf}, and the finite search programs.
+The proofs appear in the text, and Section~\ref{sec:comp} describes the computations.
+\end{remark}
+
+\begin{remark}\label{rem:checks}
+The check without Lemma~\ref{lem:equality} runs over all $k$-subsets $M$ with $F(\lcm M)\le k-1$,
+which is the bare Jenkin--Simpson bound. For $k\le9$ we decided MIN for every such set and
+reducibility for every MIN set: at $k=9$ there are $2827$ sets and $318$ MIN sets, none reducible.
+For $k=10$ there are $28457$ sets. We first decided which have a covering $9$-subset ($6826$ do),
+and then decided MIN for each of these. This used only the elementary fact that if
+$p^a\Vert\lcm M$ then at least $p$ elements of $M$ are divisible by $p^a$ (vary the top $p$-digit of
+a private point). None of the $6826$ is MIN.
+
+There is also an external check. Our enumeration finds $1,4,15,65,318,2102$ MIN sets of sizes
+$k=5,\dots,10$ (the size-$10$ count comes from the enumeration behind Theorem~\ref{thm:binary}). Öztürk \cite[Propositions~9.1 and~9.2]{Oz}
+counts the irreducible covering sets of these sizes by a different method and finds exactly the
+same numbers. For $k=10$ his count corrects the classification of Agrawal et al.\ \cite{ABGLLRW}.
+Since IRR implies MIN, equal counts mean that the two families coincide. This confirms
+Theorem~\ref{thm:main}(1) at $k=10$ independently of the argument above.
+\end{remark}
+
+\section{How many moduli can be dropped: proof of Theorem~\ref{thm:spectrum}}
+
+\begin{lemma}[Holes]\label{lem:hole}
+Let $M$ be MIN and let $S\subsetneq M$ be a covering set with $|S|=\rho(M)$. Then $S$ is MIN,
+$F(\lcm S)\le|S|-1$, each $p^{v_p(\lcm S)}$ divides at least $p$ elements of $S$, and $S$ admits a
+choice of residues in which every congruence has a private point and some integer is not covered.
+\end{lemma}
+
+\begin{proof}
+In a covering choice of residues on $S$ every congruence has a private point, since otherwise
+it could be deleted, contradicting $|S|=\rho(M)$. So $S$ is MIN and Lemma~\ref{lem:digit} gives
+the two numerical conditions. Restrict a minimal covering system on $M$ to the congruences with
+moduli in $S$. A private point of a congruence of $S$ in the big system remains private, and a
+private point of a congruence with modulus in $M\setminus S\ne\emptyset$ is not covered.
+\end{proof}
+
+\begin{lemma}[Heights]\label{lem:height}
+Let $M$ be MIN, $S\subseteq M$, $L=\lcm S$, $N=\lcm M$ and $t=|M\setminus S|$. If $L\ne N$ then
+$F(N/L)\le t-1$.
+\end{lemma}
+
+\begin{proof}
+Let $J$ be the set of positions $(p,e)$ with $v_p(L)<e\le v_p(N)$. Then $w(J)=F(N/L)$, and no
+element of $S$ tests a position of $J$, so $R(J)$ consists of congruences with moduli in
+$M\setminus S$. Lemma~\ref{lem:digit} gives $t\ge|R(J)|\ge F(N/L)+1$.
+\end{proof}
+
+\begin{lemma}[Lifting the period]\label{lem:lift}
+Let a minimal covering system on $M$ contain the congruence $x\equiv a\pmod N$, where
+$N=\lcm M$ has an odd prime factor, and let $v=v_2(N)$. Replacing it by $x\equiv a\pmod{2^{v+1}}$
+and $x\equiv a+N\pmod{2N}$ gives a minimal covering system with $|M|+1$ distinct moduli and
+least common multiple $2N$, again containing a congruence modulo its least common multiple
+(which again has an odd prime factor).
+\end{lemma}
+
+\begin{proof}
+Neither $2^{v+1}$ nor $2N$ divides $N$, and $2^{v+1}\ne2N$ because $N$ is not a power of $2$.
+Since $2^{v+1}\nmid N$, the two lifts $a$ and $a+N$ of $a\bmod N$ to $\Z/2N\Z$ differ modulo
+$2^{v+1}$: the first is covered by the new binary congruence only and the second by the new
+congruence modulo $2N$ only (the residue $a$ was private, so no old congruence meets it). These
+lifts are therefore private points of the two new congruences. Any other old private point $y$ has
+two lifts $y,y+N$, neither of which is $a+N$ modulo $2N$, and at most one of which is congruent to
+$a$ modulo $2^{v+1}$; the other remains private. The system still covers because the two new
+congruences cover $a\bmod N$.
+\end{proof}
+
+\begin{lemma}\label{lem:rhodelta}
+For every covering set $M$, $\rho(\delta M)=\rho(M)+1$. In particular $\delta$ maps IRR sets to
+IRR sets.
+\end{lemma}
+
+\begin{proof}
+Applying the construction of Lemma~\ref{lem:delta} to a smallest covering subset of $M$ gives
+$\rho(\delta M)\le\rho(M)+1$. Conversely let $T\subseteq\delta M$ cover with some residues. If
+$2\in T$, the congruence modulo $2$ covers one parity class and the other class must be covered
+by congruences with moduli $2m$; writing that class as $2y+c$ these give a covering of $\Z$ in $y$
+by moduli $m$, so $|T|\ge 1+\rho(M)$. If $2\notin T$, each congruence modulo $2m$ meets only one
+parity class, and the two classes need disjoint families of at least $\rho(M)$ congruences each,
+so $|T|\ge2\rho(M)\ge\rho(M)+1$.
+\end{proof}
+
+\begin{proposition}[Finite computations]\label{prop:finite}
+\begin{enumerate}
+\item Among all $k$-sets with $F(\lcm)\le k-1$ for $k\le 9$ (there are $1,7,44,330,2827$ of
+them for $k=5,\dots,9$, of which $1,4,15,65,318$ are MIN), the MIN sets admitting residues with a
+private point for every congruence and an uncovered integer are exactly the five nine-element sets
+listed in Theorem~\ref{thm:spectrum}. There are none with $k\le 8$.
+\item No set $M$ of size $10$ containing one of the two sets with $\lcm=72$ and with $\lcm M=72$
+is MIN. No set $M$ of size $9+t$, $t\in\{1,2,3\}$, containing one of the three sets with
+$\lcm=144$ and with $\lcm M=144m$, where $m\in\{1\}$, $\{1,2\}$, $\{1,2,3,4\}$
+respectively, is MIN.
+\item Among the $11622$ sets of size $11$ with $F(\lcm)\le9$ satisfying the top-power condition,
+$306$ are MIN, and exactly six of these have a covering subset of size $10$; they are the sets
+$A\cup B$ with $A$ one of the two sets with $\lcm=72$ and $B$ a $2$-subset of $\{16,48,144\}$.
+\item The set $M_{12}=\{2,3,5,8,10,12,15,20,24,30,40,120\}$ is MIN (residues
+$0,\allowbreak 0,\allowbreak 0,\allowbreak 1,\allowbreak 1,\allowbreak 7,\allowbreak 2,\allowbreak 9,\allowbreak 13,\allowbreak 23,\allowbreak 19,\allowbreak 119$), the subset $M_{12}\setminus\{120\}$ covers (residues
+$0,\allowbreak 0,\allowbreak 0,\allowbreak 1,\allowbreak 1,\allowbreak 7,\allowbreak 2,\allowbreak 3,\allowbreak 13,\allowbreak 29,\allowbreak 13$), and no $10$-subset of $M_{12}$ is a covering set.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spectrum}]
+\emph{Lower bounds.} Let $M$ be MIN with $\rho(M)<|M|$ and let $S$ be a covering subset of size
+$\rho(M)$. By Lemma~\ref{lem:hole}, $S$ is a MIN set with $F(\lcm S)\le|S|-1$ admitting residues
+with private points and an uncovered integer. If $|S|\le9$, Proposition~\ref{prop:finite}(1)
+shows that $|S|=9$ and $S$ is one of the five listed sets. Hence $\rho(M)\ge9$, and if
+$\rho(M)=9$ then $S$ is one of the five sets. In that case Lemma~\ref{lem:height} restricts $\lcm M/\lcm S$ to a number $m$ with
+$F(m)\le|M|-10$, and Proposition~\ref{prop:finite}(2) shows that $|M|\ge11$ if $\lcm S=72$ and
+$|M|\ge13$ if $\lcm S=144$. In particular $\rho(M)<|M|$ is impossible for $|M|\le 9$, and for
+$|M|=10$ it would force $\rho(M)=9$, which is excluded. For $|M|=11$,
+Proposition~\ref{prop:finite}(3) (together with Corollary~\ref{cor:slack}, which gives
+$F(\lcm M)\le9$, and the top-power condition) shows that $\rho(M)=10$ never occurs, and that
+$\rho(M)<11$ for exactly six sets, each containing a nine-element covering set.
+
+\emph{Realizations.} The set $\delta^{k-5}\{2,3,4,6,12\}$ is IRR by Lemma~\ref{lem:rhodelta},
+so $k\in\mathcal S_k$ for $k\ge5$. The system of Example~\ref{ex:11} contains the period
+congruence $139\pmod{144}$; repeated use of Lemma~\ref{lem:lift} gives MIN sets of every size
+$k\ge11$ containing $\{2,3,8,9,12,18,24,36,72\}$, so $9\in\mathcal S_k$. The same applies to the
+other four sets, starting from the minimal covering systems
+\[
+\begin{gathered}
+0\,(2),\ 1\,(6),\ 1\,(8),\ 0\,(9),\ 11\,(12),\ 3\,(18),\ 5\,(24),\ 33\,(36),\\ 15\,(72),\ 11\,(16),\ 51\,(144),\\
+0\,(2),\ 1\,(4),\ 3\,(m),\ 5\,(9),\ 13\,(18),\ 35\,(36),\ 3\,(16),\\ 7\,(24),\ 11\,(48),\ 43\,(144),\ 47\,(72),\ 11\,(32),\ 91\,(288),
+\end{gathered}
+\]
+with $m\in\{3,6,12\}$ and residues read modulo $m$. In each system the moduli of the first nine
+congruences form one of the five sets, which covers $\Z$ with suitable residues (it is MIN by
+Proposition~\ref{prop:finite}(1)), and the last congruence has modulus equal to the period.
+For $10\le r\le k-2$, Lemma~\ref{lem:rhodelta} applied $r-9$ times to a MIN set of size
+$k-r+9\ge11$ with $\rho=9$ gives $r\in\mathcal S_k$. Finally
+Proposition~\ref{prop:finite}(4) gives $\rho(M_{12})=11$, and $\delta^{k-12}M_{12}$ gives
+$k-1\in\mathcal S_k$ for $k\ge12$.
+\end{proof}
+
+The computations in Proposition~\ref{prop:finite} were carried out twice by the first set of
+programs (one translation-pinned search over prime-power budgets and one search enumerating
+periods directly with a different symmetry reduction) and once more independently, with a
+different treatment of the uncovered point in part~(1) (it is translated to $0$, so all residues
+are nonzero, and only the first residue is reduced by the unit group).
+
+\section{A split operation (Öztürk, Problem 10.2)}\label{sec:split}
+
+For prime $u$, the sufficient condition in Theorem~\ref{thm:split}(1)
+is already a consequence of the full-valuation split in \cite[§3]{PS}.
+Indeed $u\nmid N/e$ gives $v_u(e)=v_u(N)$, and the divisors $e_u h_i$
+all have that valuation. If $\gcd(u,N)=1$, the substitution in
+\cite[§3]{PL} also applies, using $u$ copies of the inner modulus $u$ and
+outer divisors $h_i$ whose least common multiple is $e$. This last argument
+requires coprime periods and by itself does not cover all cases of
+$\gcd(u,N/e)=1$.
+
+Öztürk \cite[Theorem~5.1]{Oz} shows that a certain decomposition of one modulus preserves
+irreducibility when $\gcd(u,N)=1$. We consider the following form of the move, which makes sense
+for all $u\ge2$.
+
+\begin{definition}
+Let $M$ be a covering set with $N=\lcm M$, and fix a covering choice of residues. Let $e\in M$
+have residue $a$, let $u\ge2$, and put $w=N/e$ and $g=\gcd(u,w)$. Write $e=e_u E$, where $e_u$ is
+the part of $e$ supported on the primes dividing $u$. Choose $u$ distinct divisors
+$1=h_1,h_2,\dots,h_u=E$ of $E$ and a bijection $i\mapsto b_i$ onto $\Z/u\Z$. The \emph{split}
+replaces $x\equiv a\pmod e$ by the congruences $x\equiv a+eb_i\pmod{u e_u h_i}$, $1\le i\le u$.
+For $u=2$ we call it a \emph{binary split}; then the new moduli are $2A$ and $2e$, where $A<e$ is
+the $2$-part of $e$, with residues $a+be\pmod{2A}$ and $a+(1-b)e\pmod{2e}$, $b\in\{0,1\}$.
+\end{definition}
+
+For $x=a+et$ and $E=h_iE_i'$ we have $x\equiv a+eb_i\pmod{ue_uh_i}$ if and only if
+$E_i'(t-b_i)\equiv 0\pmod u$, that is, $t\equiv b_i\pmod u$, because $\gcd(E_i',u)=1$. So the new
+congruences cover the class $a\pmod e$, and the split system still covers $\Z$.
+
+\begin{theorem}\label{thm:split}
+Let $M$ be IRR of size $k$, $N=\lcm M$, $e\in M$, and consider splits with parameters $u$ and
+$w=N/e$, $g=\gcd(u,w)$.
+\begin{enumerate}
+\item Every covering subfamily of a split system, with arbitrary residues, contains at least $u/g$
+of the new congruences. If $g=1$, every split with these parameters gives distinct, new moduli
+and an IRR set.
+\item If $g>1$, then for every sufficiently large $k$ there are an IRR set of size $k$ with these
+parameters and a split with distinct new moduli whose displayed congruences contain a covering
+subfamily of at most $C(u,w)$ congruences, $C$ independent of $k$, using exactly $u/g$ new
+congruences.
+\item The set $M=\{2,3,6,8,9,12,18,72\}$ with $e=18$ and the binary split gives the distinct
+moduli $\{2,3,4,6,8,9,12,36,72\}$, which do not form an IRR set. For $k\le7$ no split of any IRR
+set with distinct resulting moduli gives a set that is not IRR.
+\end{enumerate}
+\end{theorem}
+
+For a binary split with distinct resulting moduli let $r$ be $\rho$ of the resulting set and let
+$s$ be the least size of a covering subfamily of the displayed congruences, so that
+$5\le r\le s\le k+1$.
+
+\begin{theorem}\label{thm:binary}
+Over all IRR sets $M$ of size $k$, all $e\in M$, all covering choices of residues and all binary
+splits of $e$ with distinct resulting moduli:
+\begin{enumerate}
+\item for $5\le k\le 7$ only $(r,s)=(k+1,k+1)$ occurs;
+\item for $k=8$ exactly the pairs $(5,5),(5,8),(6,6),(6,7),(7,7),(7,8),(9,9)$ occur;
+\item for every $k\ge9$ every pair $(r,r)$ with $5\le r\le k+1$ occurs; in particular $r$ and
+$s$ each take every value in $[5,k+1]$;
+\item among splits with $r=5$ and $e$ even, $s$ takes exactly the values $5$ and $k$ for
+$8\le k\le 11$, and exactly the values $5$, $k-2$ and $k$ for $k\ge12$.
+\end{enumerate}
+\end{theorem}
+
+The complete lists of pairs for $k=9$ and $k=10$ are given in Table~\ref{tab:binary}; we do not
+classify the off-diagonal pairs for $k\ge11$ outside the slice in part~(4).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rl}
+\toprule
+$k$ & pairs $(r,s)$\\
+\midrule
+9 & $(5,5),(5,9),(6,6),(6,9),(7,7),(7,8),(7,9),(8,8),(8,9),(9,9),(10,10)$\\
+10 & $(5,5),(5,10),(6,6),(6,7),(6,8),(6,9),(6,10),(7,7),(7,8),(7,10),$\\
+ & $(8,8),(8,9),(8,10),(9,9),(9,10),(10,10),(11,11)$\\
+\bottomrule
+\end{tabular}
+\caption{All pairs $(r,s)$ for binary splits of IRR sets of sizes $9$ and $10$.}
+\label{tab:binary}
+\end{table}
+
+\begin{lemma}[Digit families]\label{lem:digitfam}
+Start with $P=1$. A \emph{step} multiplies $P$ by a prime $p$: with $j=v_p(P)+1$ it adds, for each
+digit $t$ in $\{1,\dots,p-1\}$ (an \emph{ordinary} step) or in $\{0,\dots,p-1\}$ (the
+\emph{final} step), the congruence $x\equiv tp^{j-1}\pmod{p^j}$, $x\equiv0\pmod{d_t}$, of modulus
+$p^jd_t$, where the \emph{labels} $d_t\mid P$ are distinct and prime to $p$. After a sequence of
+ordinary steps followed by one final step with $\lcm_t(p^{j-1}d_t)$ equal to the period before
+the final step, the moduli are distinct, the system covers $\Z$, its least common multiple $N$ is
+the final period, $k=1+F(N)$, and the set of moduli is IRR.
+\end{lemma}
+
+\begin{proof}
+A modulus added at a step divides the new period but not the old one, and moduli of one step are
+distinct, so all moduli are distinct. Every congruence of a step has modulus $p^jd$ with
+$p^{j-1}d\mid P$, so it meets at most one of the $p$ lifts $y+iP$ ($0\le i<p$) of any residue $y$
+modulo $P$, because $p^j\nmid iP$ for $0<i<p$. With the displayed residues, if only $0\bmod P$ is
+missed before an ordinary step, the step covers exactly the lifts $iP$ with $i\ne0$, so only
+$0\bmod pP$ is missed afterwards; the final step covers all lifts. So the system covers, and
+counting congruences gives $k=1+F(N)$.
+
+Now take any subfamily with any residues and process the steps in order, counting the residues
+modulo the current period missed by the congruences of the steps processed so far. An ordinary
+step leaves at least one lift of each missed residue uncovered, and at least two if one of its
+congruences is absent. Hence the count never decreases, and it is at least $2$ before the final
+step if anything was deleted earlier. At the final step every missed residue $y$ needs all $p$
+of its lifts covered, so all $p$ congruences are present, and each of them meets a lift of every
+missed $y$; a congruence of modulus $p^jd$ meeting $y+iP$ determines $y$ modulo $p^{j-1}d$. Two
+missed residues would therefore agree modulo $\lcm_t(p^{j-1}d_t)=P$. So nothing can be deleted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:split}]
+(1) Since $\gcd(E/h_i,u)=1$, we have
+\[
+\gcd(ue_uh_i,N)=e_uh_i\gcd\big(u,(E/h_i)w\big)=ge_uh_i,
+\]
+so the step
+$N$ has order $u/g$ modulo $ue_uh_i$ and a new congruence meets at most $g$ of the $u$ lifts
+$x+jN$ ($0\le j<u$) of a residue $x$ modulo $N$. The old congruences of a covering subfamily form
+a subset of $M\setminus\{e\}$ and miss some residue $x$ by irreducibility, so at least $u/g$ new
+congruences are present. If $g=1$, no new modulus divides $N$, so the new moduli are new and
+distinct; every missed $x$ needs all $u$ new congruences, in particular the one modulo $ue$, which
+meets a lift of each missed $x$; so all missed residues lie in one class $c\pmod e$. The old
+congruences together with $x\equiv c\pmod e$ then cover, and irreducibility of $M$ forces all
+old congruences to be present.
+
+(2) Choose primes $\ell>q>\max(u,w,2)$, let $L=\lcm(1,\dots,q)$, $K=\ell+2u+2$, and
+$h=L^K2^c$ with $0\le c<\ell-1$. Write $h=TA'$ and $w=\beta\gamma$, with $T,\beta$ supported on the
+primes dividing $u$ and $A',\gamma$ prime to $u$; as $w\mid L$, $D=T/\beta$ and $B=A'/\gamma$ are
+integers, $h=wDB$, $q^K\mid B$ and $v_p(D)>v_p(L)$ for $p\mid u$. Build $h$ by ordinary steps of
+Lemma~\ref{lem:digitfam} in two passes: first the primes $p\le q$ in increasing order, all levels
+for $p\nmid u$ and $v_p(L)$ levels for $p\mid u$, with label $t$ for digit $t$; then the remaining
+levels of the primes dividing $u$, with label $q^t$ for digit $t$. Then add $n\ge1$ steps of the
+prime $\ell$, each with labels $T,A',1,q,\dots,q^{\ell-4}$ on the nonzero digits, the last being
+final with label $DB$ on the digit $0$. The hypotheses of Lemma~\ref{lem:digitfam} hold (the last
+labels have $\lcm h$), so we get an IRR set with $N=h\ell^n$, $e=DB\ell^n$ with residue $0$,
+$e_u=D$, $E=B\ell^n$ and $N/e=w$. Split with $b_i=i-1$, $h_1=1$, $h_i=q^{u+i-1}$ for
+$2\le i\le u-1$, $h_u=E$. Comparing $q$-, $\ell$- and $u$-adic valuations shows that the new
+moduli are distinct and new. The ordinary congruences of $h$ miss exactly $h\Z$. For $x=hz$ choose
+$0\le i'<u$ with $i'\equiv wz\ell^{-n}\pmod u$; then $g\mid i'$, so $i'\ne u-1$, and since
+$h_{i'+1}\mid B$,
+\[
+hz-ei'=DB(wz-\ell^ni')\equiv0\pmod{uDh_{i'+1}}.
+\]
+So the ordinary congruences of $h$ and the $u/g$ new congruences with $g\mid i'$ cover, which is
+at most $F(L^K)+\ell-2+u/g$ congruences. Finally $k=F(L^K)+c+n(\ell-1)+1$ takes every value
+$k\ge F(L^K)+\ell$.
+
+(3) The residues $0,0,1,1,2,11,5,53$ on $2,3,6,8,9,12,18,72$ cover $\Z$, with private points
+$4,3,7,17,29,35,5,53$. If a proper subset covered, it would thin to a minimal covering system on
+some $S$ with $L=\lcm S\mid72$ and $|S|\ge F(L)+1$. But for each $L\mid72$, $L\ne72$, the number
+of elements of $M$ dividing $L$ is at most $F(L)$, and a proper subset has at most $7=F(72)$
+elements. So $M$ is IRR. The split of $5\pmod{18}$ gives $1\pmod 4$ and $23\pmod{36}$, and the
+moduli $4,36\notin M$. Now $0\ (2),\ 0\ (3),\ 1\ (4),\ 1\ (6),\ 11\ (12)$ already cover $\Z$: the odd
+residues modulo $12$ are $1,5,9$ (by $4$), $3,9$ (by $3$), $7$ (by $6$) and $11$ (by $12$). For
+$k\le7$, an exhaustive search over all $20$ IRR sets of size at most $7$, all $e$, $u$ and $h$,
+finds $1918$ splits with distinct resulting moduli, all of them IRR (and all with $g=1$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+\emph{Sizes up to ten.} For $k\le10$ the IRR sets are the MIN sets (Theorem~\ref{thm:main}); we
+enumerated them, all their covering choices of residues up to translation and both values of
+$b$ (which also absorbs the choice of representative of $a\bmod e$). Here $r$ is the least size
+of a MIN set contained in the resulting set (a smallest covering subset is MIN, as in
+Lemma~\ref{lem:hole}) and $s$ is an exact minimum set cover. This gives parts~(1), (2) and the
+table.
+
+\emph{Doubling.} For $u=2$ the split commutes with $\delta$ (replace $e,a$ by $2e,2a+1$), $\delta$
+preserves IRR (Lemma~\ref{lem:rhodelta}) and raises $k$, $r$ and $s$ by one: in the displayed
+system the congruence $0\pmod2$ is the only one meeting even integers, and the odd integers
+reproduce the old system. So the pairs $(r,r)$, $6\le r\le 11$, for $k=10$ propagate to
+$r\ge k-4$ for each $k\ge10$.
+
+\emph{The pair $(5,5)$ for every $k\ge8$.} Write $k=c+2n+1$ with $c=3$ for even $k$, $c=4$ for
+odd $k$, and $n\ge2$. Apply Lemma~\ref{lem:digitfam} with: a binary step with label $1$, a
+ternary step with labels $1,2$, binary steps at levels $2,\dots,c$ with label $3$ at level $2$
+and $1$ afterwards, ternary steps at levels $2,\dots,n$ with labels $1,2$, the last one final with
+label $2^c$ on digit $0$. This gives an IRR set with $N=2^c3^n$ containing $2,3,6,12$ and
+$e=2\cdot3^n$ (with even residue $a$). Split $e$ with $b$ chosen so that $a+be\equiv0\pmod4$. The
+new moduli $4$ and $4\cdot3^n$ are new. The congruences of the first four steps have moduli
+$2,3,6,12$ and miss only $0\pmod{12}$, which the new congruence $0\pmod4$ covers. As no covering
+set of distinct moduli has fewer than five elements, $r=s=5$. Applying $\delta$ then gives $(r,r)$ for $5\le r\le k-3$, which
+together with the previous paragraph proves part~(3).
+
+\emph{The slice $r=5$, $e$ even.} The only MIN set of size $5$ is $\{2,3,4,6,12\}$. The new
+modulus $2e$ is not in it (that would force $e\in\{2,3,6\}$ to be absent from the result), and the
+set cannot consist of old moduli by irreducibility, so $2A=4$ and $2,3,6,12$ are old moduli. In
+the input system every congruence has a private point; on the parity class not covered by the
+congruence modulo $2$ the congruences modulo $3$ and $6$ meet different ternary values, and the
+one modulo $12$ meets the third value $T$ at a residue $C$ modulo $4$. The four leave exactly one
+class $(B,T)$ modulo $12$ uncovered, and every other congruence (call these the \emph{extras};
+$e$ is one of them) has its private point there. The new congruence modulo $4$ meets $B$ or $C$.
+If $B$, then $s=5$. If $C$, then the congruence modulo $2e$ agrees with the old one on $B$, all
+extras remain necessary, so does the congruence modulo $2$ (the odd moduli alone cannot cover a
+parity class without covering $\Z$, contradicting irreducibility), the congruence modulo $12$ can
+be replaced by the new one modulo $4$, and $(C,T)$ still needs one of these two because of the
+old private point of $12$. If one of the congruences modulo $3$ or $6$ is omitted, the class
+$(B,L)$ of its ternary value $L$ must be covered by extras alone; moving that congruence to $T$
+and the one modulo $12$ to $(C,L)$ in the input then gives a covering system in which any extra
+divisible by $3$ has no private point, so all extras are prime to $3$. Conversely, if all extras
+are prime to $3$, they cover all of $B$ by the Chinese remainder theorem. Hence $s=k-2$ if all
+extras are prime to $3$ and $s=k$ otherwise. In the digit family above $e$ is divisible by $3$,
+so the other choice of $b$ gives $(5,k)$ for every $k\ge8$.
+
+If all extras are prime to $3$, then $N=2^c\cdot3\cdot M'$ with $\gcd(M',6)=1$, $M'>1$ and
+$c\ge2$. For $k\le 11$, $F(N)\le k-1\le10$ gives $c+F(M')\le 8$, so $M'\in\{5,7\}$, and the top
+prime $M'$ must divide at least $M'$ moduli, all of the form $M'2^j$ with $j\le c$. For $M'=7$ we
+have $c\le2$, too few. For $M'=5$ we have $c\le4$, so all of $5,10,20,40,80$ would be needed;
+but then $e=10$ and the new modulus $20$ would not be new. So $s=k-2$ does not occur for
+$k\le 11$.
+
+For $k=c+7$ with $c\ge5$, take the four congruences of moduli $2,3,6,12$ of the digit family,
+binary steps at levels $3,\dots,c$ with label $1$ (congruences $x\equiv2^{j-1}\pmod{2^j}$), and the
+five congruences $x\equiv0\pmod d$, $x\equiv t_d\pmod5$ of moduli $5d$, $d\in\{1,2,8,16,2^c\}$,
+with $t_d$ running over $\Z/5\Z$. The congruences before the last five miss exactly the multiples
+of $2^c\cdot3$, which the last five cover; so this is a covering system with $k$ distinct moduli
+and $N=2^c\cdot15$. It is irreducible. Indeed, take any subfamily with any residues. The
+congruence modulo $2$ covers at most two of the four classes modulo $4$, and those modulo
+$3,6,12$ can together cover all three ternary values on at most one further class modulo $4$,
+and only if all three are present. So on at least one class modulo $4$ (at least two if one of
+these four congruences is absent) some residue modulo $12$ is missed. Each binary congruence
+modulo $2^j$ meets at most one of the two lifts of a residue modulo $2^{j-1}\cdot3$; so at least
+one missed residue modulo $2^c\cdot3$ survives, and at least two with different residues modulo
+$2^c$ if anything was deleted so far. Each of the last five congruences meets at most one of the
+five lifts modulo $2^c\cdot15$ of a missed residue, so all five are present and each meets a
+lift of every missed residue; the one of modulus $5\cdot2^c$ then forces all missed residues to
+agree modulo $2^c$. Hence nothing was deleted. Splitting $e=10$ gives the new moduli $4$ and
+$20$, all extras are prime to $3$, and choosing the new congruence modulo $4$ on the residue $C$
+gives $(5,k-2)$.
+\end{proof}
+
+\begin{remark}
+Problem~10.2 of \cite{Oz} asks whether the \emph{generalised split move} preserves
+irreducibility. That move is the split defined above for $u$ sharing a prime with $N$, with the
+same $e_u$, $E$, divisors $1=h_1,\dots,h_u=E$ of $E$ and residues $a+eb_i\pmod{ue_uh_i}$.
+Öztürk reports that irreducibility held on the instances he tried, and he notes that the proof
+of his Theorem~5.1 breaks when $\gcd(u,N)>1$.
+
+Theorem~\ref{thm:split}(3) gives an explicit counterexample with $k=8$. There $u=2$, $N=72$ and
+$\gcd(u,N/e)=2$. Theorem~\ref{thm:split}(2) gives counterexamples for every sufficiently large $k$
+whenever $\gcd(u,N/e)>1$. So the answer to Problem~10.2 is negative.
+A negative answer for every sufficiently large $k$ already appears in an earlier record by the
+author~\cite[\S\S3--4]{Be}. There a private set $Y$ with $|Y\bmod g|=1$, where $g=\gcd(u,w)>1$,
+leaves only $u/g$ of the $u$ new congruences necessary when the residues are kept, and an explicit
+example of period $120$ ($e=30$, $u=2$, $w=4$, $Y=\{0,2\}$, input size $11$) is given. The new
+points here are the sharp threshold $k=8$ in Theorem~\ref{thm:split}(3); the lower bound
+of Theorem~\ref{thm:split}(1), which holds under arbitrary reassignment of residues and makes
+$\gcd(u,N/e)=1$ exact; and the covering subfamilies of bounded size $C(u,w)$ in
+Theorem~\ref{thm:split}(2).
+
+Theorem~\ref{thm:split}(1) supplies the positive part. The move preserves irreducibility whenever
+$\gcd(u,N/e)=1$, even if $u$ shares primes with $e$, and for fixed $(u,N/e)$ this condition is
+exact. When $\gcd(u,N)=1$ we have $e_u=1$ and $E=e$, so the split is the move of
+\cite[Theorem~5.1]{Oz} with $f_1=1$. That theorem also allows divisor sets without $1$, which we do
+not consider.
+\end{remark}
+
+\subsection{Which subsets remain minimal after a split?}\label{sec:delete}
+
+Adenwalla \cite{Ad} asked, ``Given a minimal, non irreducible covering system, is it always possible to remove a modulus and form a minimal covering system with the remaining moduli?''
+See also \cite[Remark~3.2]{PP}. Write
+$\mathcal M(D)=\{T\subseteq D:T\text{ is MIN}\}$. Each member may
+use its own assignment. Thus, for $D$ MIN but not IRR, we ask whether
+$\mathcal M(D)$ contains a set of size $|D|-1$. The remaining moduli
+must admit a \emph{minimal} cover, even though we may choose fresh
+residues. We seek the largest proper member, whereas $\rho$ measures
+the smallest member.
+
+The following lemma extends the $g=1$ preservation assertion in
+Theorem~\ref{thm:split}(1). A covering set $D$ is IRR exactly when
+$\mathcal M(D)=\{D\}$, since every covering subset contains a
+minimal one.
+
+\begin{lemma}\label{lem:block}
+Let $N=\lcm D$, $e\in D$, and use the split moduli of this section with
+$\gcd(u,N/e)=1$. In particular $h_u=E$, so $ue$ occurs. Denote the block of new moduli by $B$, and put
+$D'=(D\setminus\{e\})\cup B$. The map
+\[
+  T\longmapsto
+  \begin{cases}
+  T,&e\notin T,\\
+  (T\setminus\{e\})\cup B,&e\in T
+  \end{cases}
+\]
+is an inclusion-preserving and inclusion-reflecting bijection from
+$\mathcal M(D)$ onto $\mathcal M(D')$.
+\end{lemma}
+
+\begin{proof}
+Each new modulus divides $ue$ and has quotient $u$ on division by
+its gcd with $N$. Indeed, for $m=u e_u h_i$ the integer
+$N/(e_u h_i)=(N/e)(E/h_i)$ is coprime to $u$. In particular
+$m\nmid N$, so no new modulus occurs in $D$. A congruence with
+this modulus meets at most one of
+$x,x+N,\ldots,x+(u-1)N$ for any $x$.
+
+For a minimal assignment on $T$ containing $e$, make the indicated split.
+For a private point $x=a+et$ of the row modulo $e$, the indices
+$t+jN/e$ for $0\le j<u$ run through all residues modulo $u$.
+Hence each new row contains exactly one lift of $x$ and no other
+new row contains that lift. The old rows miss all lifts since their
+moduli divide $N$. For an old row take an old private point. The new row modulo
+$ue$ misses all its lifts, since the point was outside the old class
+modulo $e$. The other $u-1$ rows miss at least one lift in common.
+
+Conversely, take a minimal assignment on a subset of $D'$ meeting $B$.
+A private point $x$ of any new row is missed by the old rows.
+They therefore miss all $u$ lifts of $x$. Each new row covers at
+most one lift, forcing the entire block. Here the presence of the
+modulus $ue$ is essential. Write $c$ for the residue
+of the row modulo $ue$, reduced modulo $e$. The same lift argument at
+\emph{every} hole of the old rows forces that hole to be $c\bmod e$.
+Moreover the lifts of the first hole run through the whole class
+$c\bmod e$ modulo $ue$ by coprimality of $N/e$ and $u$, so the union of the new rows covers that class
+since their moduli divide $ue$. Every private point of an old row is
+therefore outside this class. Replacing the block by $c\bmod e$ retains
+all those private points and makes $x$ private to the restored row.
+Subsets avoiding the block are unchanged. The two set maps are inverse
+and preserve containment.
+\end{proof}
+
+\begin{theorem}\label{thm:deletion}
+For a MIN set $D$ which is not IRR, put
+\[
+  \eta(D)=\min\{|D\setminus T|:T\in\mathcal M(D),\ T\ne D\}.
+\]
+The least size for which $\eta(D)>1$ is $13$. For each $k\ge13$
+there is such a $D$ of size $k$ with $\eta(D)\ge\lfloor(k-9)/2\rfloor$.
+\end{theorem}
+
+\begin{proof}
+First take $C=\{2,3,8,9,12,18,24,36\}$ and
+$D_0=C\cup\{16,72,144\}$ from Example~\ref{ex:11}.
+The small finite check described below gives
+\[
+ \mathcal M(D_0)=\{D_0,\ C\cup\{72\},\ C\cup\{16,144\}\}.
+\]
+Perform $t$ ternary splits, at $72\cdot3^j$ for $0\le j<t$ in order,
+using $(h_1,h_2,h_3)=(1,2,8)$. The current period is $144\cdot3^j$
+and its ratio to the split modulus is $2$. Next perform $s$ binary
+splits at $144\cdot2^j$ for $0\le j<s$, using $(1,9)$. The current
+period is $144\cdot3^t2^j$ and the ratio is $3^t$. These periods
+follow inductively since the new block contains $ue$.
+Lemma~\ref{lem:block} applies throughout. The resulting set $D$ has
+size $11+2t+s$. The only proper members of $\mathcal M(D)$ omit
+respectively the descendants of $144$ together with $16$, or the
+descendants of $72$. Hence
+\[
+ \eta(D)=\min(2+s,1+2t).
+\]
+For $k\ge13$ write $k=4t+9+r$ with $0\le r\le3$ and set $s=k-11-2t$.
+Then $t\ge1$, $s\ge0$, and $\min(2t+r,2t+1)\ge\lfloor(k-9)/2\rfloor$.
+The lower bound need not be sharp. At $k=14$, taking $t=s=1$
+gives $\eta=3$ while the bound is $2$.
+At $k=13$ we get $C\cup\{16,144,27,54,216\}$. In Table~\ref{tab:11}
+one can replace $31\bmod72$ by the rows with residues $31,103,175$
+modulo $27,54,216$, respectively. Denote this set by $D_{13}$. Note that $D_{13}\setminus\{16\}$
+does admit a cover, since it contains the proper MIN subset
+$C\cup\{27,54,216\}$. It admits no minimal cover.
+The script \texttt{witness.py} checks the period $432$ directly and
+tests each single deletion using the translation search of
+\texttt{deletion.py}. The independent implementation in the
+supplement (\texttt{deletion-referee}, \texttt{m11\_family.py})
+checks these deletions without using either script or
+Lemma~\ref{lem:block}.
+
+For completeness we detail the finite part of the proof. Membership in
+$\mathcal M$ is tested by assigning residues in increasing order of the
+moduli, maintaining the uncovered points and the private points of each
+assigned row in one period. Reject a branch if a row loses all private
+points. At the end require no uncovered point, or at least one uncovered
+point for the separate hole test. For a new modulus $m$ and the lcm $P$
+of previously assigned moduli it suffices to try $0\le a<\gcd(m,P)$ by
+translation through multiples of $P$. The initial lcm is $1$. Running
+the membership test on all nonempty subsets of $D_0$ gives the three
+members above.
+
+By Theorem~\ref{thm:main} only sizes $k=11,12$ remain. For any putative
+failure let $S$ be a smallest covering subset.
+Since $D$ is not IRR, $j=|S|<k$. By Lemma~\ref{lem:hole}, $S$ is
+MIN. If $j=k-1$ this gives a successful single deletion. Hence
+$j\le k-2$, and the same lemma shows that $S$ passes both tests,
+possibly with different assignments. Enumerate $L=\lcm S$
+with $F(L)\le j-1$ and all $j$-subsets of its divisors greater than
+one with lcm $L$. This is finite since $L\le2^{F(L)}$.
+There are no sets passing both tests for $j\le8$, five for $j=9$
+and 53 for $j=10$. For each survivor, put $d=k-j$.
+With $N=\lcm D$, Lemma~\ref{lem:height} allows $N/L\in\{1,2\}$ if $d=2$ and
+$N/L\in\{1,2,3,4\}$ if $d=3$. Adjoin all choices of $d$ further
+divisors greater than one of $N$, keeping only MIN sets with lcm $N$.
+Removing duplicates gives six sets for $k=11$ and 65 for $k=12$.
+For each, at least one single deletion passes the MIN test. This
+excludes all smaller failures.
+
+The file \texttt{deletion.py} repeats the tests with another search.
+It records the union and the points covered at least twice and uses
+prime digit symmetries instead of translations. On each prime axis
+two candidate prefixes of equal length with the same common prefix
+lengths against all earlier prefixes are interchangeable. Indeed,
+at their first differing digit neither child subtree can contain a
+longer previously specified prefix distinguishing the two children.
+Exchange those subtrees and match the remaining digits inside them.
+These permutations fix each earlier class as a set and preserve the
+family of classes for every remaining modulus. Taking the product over
+primes justifies the second reduction. Both searches agree on the sets
+and on every successful single deletion.
+\end{proof}
+
+\section{An alternative proof of a reciprocal-sum bound}\label{sec:liminf}
+
+Let $S_{\max}(k)$ be the largest value of $\sum_{m\in M}1/m$ over IRR sets $M$ of size $k$. The
+maximum is over a finite family, because $k\ge 1+F(\lcm M)$ by the Jenkin--Simpson inequality.
+Öztürk \cite[Theorems~1.3, 1.4 and~6.4]{Oz} shows that $S_{\max}(k)\le H_{k+1}-1$ for every $k$,
+that $S_{\max}(k_r)\ge(3/\pi^2-o(1))\log k_r$ along a sparse sequence $k_r$, and that
+\[
+\tfrac12\ \le\ \limsup_{k\to\infty}\frac{S_{\max}(k)}{\log k}\ \le\ \tfrac32-\log 2 ,
+\]
+where the lower bound again holds along a sparse sequence. In September 2026,
+\cite[Remark~6.5 and Problem~10.1]{Oz} asked about the lower limit and about
+lower bounds valid at every sufficiently large size.
+
+The order of magnitude $S_{\max}(k)=\Theta(\log k)$ at every large size was established
+earlier, independently of~\cite{Oz}: by Star Fleet Math~\cite{SF}, by Paratelligent and
+Pickhardt~\cite[Theorem~1.1(iv)]{PP}, and in Lean formalisations~\cite{LTS,ML}. The explicit
+constants there are $1/64$ \cite{ML} and $1/(16\log 64)$ \cite{LTS}, and the argument of
+\cite[§7]{PP} gives $3/\pi^2$.
+The 27 November manuscript~\cite{PR} states the stronger lower estimate
+with an explicit constant and an $o(1)$ remainder, at every sufficiently large
+cardinality. In particular it already addresses \cite[Remark~6.5]{Oz}.
+We include our proof to show how the split operation and the digit frame yield
+the first two terms. The monotonicity argument also follows from
+\cite[§3]{PS} and \cite[Lemma~1.5]{Oz}.
+
+\begin{proposition}\label{prop:monotone}
+Let $M$ be an IRR set of size $k$. Then there is an IRR set $M'$ of size $k+1$ with
+$\sum_{m\in M'}1/m>\sum_{m\in M}1/m$. In particular $S_{\max}(k+1)>S_{\max}(k)$ for every $k\ge5$.
+\end{proposition}
+
+\begin{proof}
+Let $N=\lcm M$ and let $A=2^{v_2(N)}$. We first find $e\in M$ with $v_2(e)=v_2(N)$ and $e\ne A$.
+If $N$ is odd, any $e\in M$ will do. If $N$ is even, at least two elements of $M$ are divisible
+by $A$ (this is \cite[Lemma~1.5]{Oz}; we recall the argument). Fix a covering choice of residues.
+It is a minimal covering system, since otherwise a proper subset of $M$ would cover. Suppose $m$ is
+the only element of $M$ divisible by $A$, and let $L'=\lcm(M\setminus\{m\})$, so that $m\nmid L'$.
+By minimality some $y$ is covered by the class of $m$ and by no other class. Then $y+L'$ is covered
+by no other class either, and it is not in the class of $m$, because $m\nmid L'$; a contradiction.
+At most one of the two elements divisible by $A$ equals $A$.
+
+Now $w=N/e$ is odd, so $\gcd(2,w)=1$, and $A<e$ is the $2$-part of $e$. By
+Theorem~\ref{thm:split}(1) the binary split of $e$ gives distinct new moduli $2A$ and $2e$, not
+in $M$, and the IRR set $M'=(M\setminus\{e\})\cup\{2A,2e\}$ of size $k+1$. Its reciprocal sum
+exceeds that of $M$ by $\frac1{2A}+\frac1{2e}-\frac1e=\frac{e/A-1}{2e}>0$.
+\end{proof}
+
+The next construction is the digit frame of \cite[§5]{PP}, taken with the full period
+$\lcm(1,\dots,x)$ and all labels $t<p$.
+
+\begin{proposition}\label{prop:frame}
+Let $x\ge5$, let $N_x=\lcm(1,2,\dots,x)$, and let
+\[
+L_x=\{\,p^jt:\ p \text{ prime},\ j\ge1,\ p^j\le x,\ 1\le t<p\,\}.
+\]
+Then $M_x=L_x\cup\{N_x\}$ is an IRR set of size $1+F(N_x)$, and
+$\sum_{m\in M_x}1/m\ \ge\ \sum_{p\le x}H_{p-1}/p$.
+\end{proposition}
+
+\begin{proof}
+The prime $p$ is the largest prime factor of $p^jt$ and $j=v_p(p^jt)$, so the elements of $L_x$
+are distinct and $|L_x|=\sum_{p^j\le x}(p-1)=F(N_x)$. Let $P\ge5$ be the largest prime up to $x$.
+The part of $N_x$ prime to $P$ is divisible by $(P-1)(P-2)>P$, so $N_x\notin L_x$ and
+$|M_x|=1+F(N_x)$. The reciprocal sum is at least $\sum_{p\le x}\sum_{t<p}1/(pt)$.
+
+Process the prime powers $p^j\le x$ in increasing order of $p$, and for each $p$ in increasing
+order of $j$. Let $\Pi_0=1$, and let $\Pi_i=\Pi_{i-1}p$ when step $i$ is $p^j$, so that
+$v_p(\Pi_{i-1})=j-1$ and the last $\Pi_i$ is $N_x$. The rows of step $i$ are the moduli $p^jt$,
+$1\le t<p$. Every prime power $q^a\Vert t$ has $q<p$ and $q^a\le t<x$, so $t\mid\Pi_{i-1}$ and
+$p^jt\mid\Pi_i$; in particular $L_x$ consists of divisors of $N_x$.
+
+\emph{$M_x$ covers.} Give the row $p^jt$ the class $r$ with $r\equiv tp^{j-1}\pmod{p^j}$ and
+$r\equiv0\pmod t$. We claim that after step $i$ exactly the multiples of $\Pi_i$ are uncovered.
+If $\Pi_{i-1}\mid y$, then $p^{j-1}\mid y$ and $t\mid y$, so the row $p^jt$ covers $y$ if and
+only if $y/p^{j-1}\equiv t\pmod p$. Hence the uncovered points after step $i$ are those with
+$\Pi_{i-1}\mid y$ and $p^j\mid y$, that is, the multiples of $\Pi_i$. The class $0\bmod N_x$
+covers the rest.
+
+\emph{No proper subset covers.} Let $T\subsetneq M_x$ and choose residues for $T$ arbitrarily.
+Let $V_i$ be the set of classes modulo $\Pi_i$ not covered by the rows of $T$ of steps $1,\dots,i$,
+and let $s_i$ be the number of rows of step $i$ missing from $T$. A class modulo $\Pi_{i-1}$ has
+$p$ lifts modulo $\Pi_i$. They are pairwise distinct modulo $p^j$, because $v_p(\Pi_{i-1})=j-1$,
+and every earlier row treats them alike. A row of step $i$ has modulus divisible by $p^j$, so it
+contains at most one of them. So every class of $V_{i-1}$ has at least $1+s_i$ lifts in $V_i$,
+and $|V_i|\ge(1+s_i)|V_{i-1}|$, with $|V_0|=1$. If $N_x\notin T$, then the rows of $L_x$ in $T$
+leave at least one class modulo $N_x$ uncovered. If $N_x\in T$, some $s_i\ge1$, so at least two
+classes modulo $N_x$ are left by the rows of $L_x$ in $T$, and the row $N_x$ covers only one. In
+both cases $T$ does not cover.
+\end{proof}
+
+\begin{theorem}\label{thm:liminf}
+With $\gamma$ Euler's constant,
+\[
+S_{\max}(k)\ \ge\ \tfrac12\log k+\big(\gamma+\tfrac12\big)\log\log k-O(1)
+\]
+for all sufficiently large $k$. Consequently
+\[
+\frac12\ \le\ \liminf_{k\to\infty}\frac{S_{\max}(k)}{\log k}\ \le\ \limsup_{k\to\infty}\frac{S_{\max}(k)}{\log k}\ \le\ \frac32-\log 2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $k(x)=1+F(N_x)$, which is nondecreasing in $x$, with $k(5)=9$. For $k\ge9$ let $x$ be the
+largest integer with $k(x)\le k$. By Propositions~\ref{prop:monotone} and~\ref{prop:frame},
+\[
+S_{\max}(k)\ \ge\ S_{\max}(k(x))\ \ge\ \sum_{p\le x}\frac{H_{p-1}}p
+\ \ge\ \sum_{p\le x}\frac{\log p+\gamma}{p}-\sum_p\frac1{p^2}
+\ =\ \log x+\gamma\log\log x-O(1),
+\]
+using $H_{p-1}=H_p-1/p>\log p+\gamma-1/p$ and Mertens' estimates
+$\sum_{p\le x}\log p/p=\log x+O(1)$ and $\sum_{p\le x}1/p=\log\log x+O(1)$.
+
+It remains to bound $x$ from below. By the choice of $x$,
+\begin{align*}
+k\ <\ k(x+1)&=1+\sum_{p\le x+1}(p-1)+\sum_{\substack{p^j\le x+1\\ j\ge2}}(p-1)\\
+&\le 1+(x+1)\,\pi(x+1)+\sqrt{x+1}\,\pi\big(\sqrt{x+1}\big)\log_2(x+1),
+\end{align*}
+which is $O(x^2/\log x)$ by Chebyshev's bound $\pi(y)=O(y/\log y)$. Hence
+$\log k\le 2\log x-\log\log x+O(1)$. In particular $\log x\ge\frac12\log k-O(1)$, so
+$\log\log x\ge\log\log k-O(1)$, and then $\log x\ge\frac12\log k+\frac12\log\log k-O(1)$.
+Substituting gives the first claim, and the lower limit follows. The upper bound on the upper
+limit is \cite[Theorem~1.4]{Oz}.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:monotone} together with Öztürk's ladder \cite[proof of Theorem~6.4]{Oz},
+whose sizes satisfy $\log k_{r+1}-\log k_r\to0$, already gives
+$\liminf_k S_{\max}(k)/\log k\ge\frac12$. Proposition~\ref{prop:frame} avoids the ladder and
+gives the second-order term. Starting from $\{2,3,4,6,12\}$, Proposition~\ref{prop:monotone} also
+yields IRR sets of every size $k\ge5$. As auxiliary checks, the binary move was tested on all
+$1125$ IRR sets in a test pool ($2090$ moves), and the sets $M_x$ were checked to be IRR for
+$x=5,7,8,9$ (Section~\ref{sec:comp}).
+\end{remark}
+
+\begin{remark}[An explicit bound at every size]\label{rem:explicit}
+Dropping the second-order term, we obtain an elementary lower bound
+that holds at every size and does not use Mertens' estimates.
+\[
+S_{\max}(k)\ \ge\ \tfrac12\log k-\big(1-\tfrac12\log 2\big)\qquad\text{for every }k\ge5,
+\]
+and $1-\frac12\log2<0.654$. For $5\le k\le8$ this holds because
+$S_{\max}(k)\ge S_{\max}(5)\ge\frac43$, by the set $\{2,3,4,6,12\}$ and
+Proposition~\ref{prop:monotone}. Indeed, $\tfrac12\log(2k)-1\le 2\log 2-1<1$ in this range.
+For $k\ge9$ let $x\ge5$ be the least integer with
+$x(x+1)\ge2k$. Then $k(x)=1+F(N_x)\le k$: for $x=5$ because $k(5)=1+2+2+4=9$, and for $x>5$ because each
+prime power $p^j\le x$ contributes $p-1\le p^j-1$, so $k(x)\le1+\sum_{n=2}^{x}(n-1)=1+x(x-1)/2<1+k$.
+The proof of Proposition~\ref{prop:frame} shows that $M_x$ contains the distinct moduli $p^jt$ for
+all prime powers $p^j\le x$ and $1\le t<p$. With $H_{p-1}\ge\log p$, the identity
+$\log x!=\sum_{d\le x}\Lambda(d)\lfloor x/d\rfloor$ and $\log x!\ge x\log x-x+1$, this gives
+\[
+\sum_{m\in M_x}\frac1m\ \ge\ \sum_{p^j\le x}\frac{H_{p-1}}{p^j}\ \ge\ \sum_{d\le x}\frac{\Lambda(d)}{d}
+\ \ge\ \frac{\log x!}{x}\ \ge\ \log x-1+\frac1x .
+\]
+Since $x(x+1)\ge2k$, we have $\log x\ge\frac12\log(2k)-\frac12\log(1+\frac1x)\ge\frac12\log(2k)-\frac1{2x}$.
+By Propositions~\ref{prop:monotone} and~\ref{prop:frame},
+\[
+S_{\max}(k)\ \ge\ S_{\max}(k(x))\ \ge\ \sum_{m\in M_x}\frac1m\ \ge\ \tfrac12\log k-\big(1-\tfrac12\log2\big)+\frac1{2x}.
+\]
+For comparison, the explicit constants in \cite{ML,LTS} are $1/64$ (for $k\ge262144$) and
+$1/(16\log64)$ (for all sufficiently large $k$).
+\end{remark}
+
+\section{Computational verification}\label{sec:comp}
+
+The computations that the proofs rely on (Theorems~\ref{thm:main}, \ref{thm:spectrum},
+\ref{thm:split}, \ref{thm:binary} and~\ref{thm:deletion}) use exact integer arithmetic on
+$\Z/N\Z$, where $N$ is the least common multiple of the moduli under test (at most $2^{9}$ for
+Theorem~\ref{thm:main}, at most $576$ for Proposition~\ref{prop:finite}, and a few thousand for
+the families checked in Theorems~\ref{thm:binary} and~\ref{thm:deletion}). Each of these finite
+statements was computed by a program of Codex and by a separately written program of Claude
+sharing no code with it. The searches were tested on controls: for instance, the first nine
+congruences of Example~\ref{ex:11} leave exactly the classes $67$ and $139$ modulo $144$
+uncovered, and the searches recover Example~\ref{ex:11} as MIN and reducible. The checks of
+Propositions~\ref{prop:monotone} and~\ref{prop:frame} are auxiliary, since both are proved in
+general. They partly use the HiGHS mixed-integer solver in floating point to show that some
+systems cannot cover. Every positive answer is confirmed by exact sieving, and the case $x=9$ of
+Proposition~\ref{prop:frame} is checked exactly by \texttt{frame\_exact.py}. The scripts and logs
+are listed below.
+\begin{itemize}
+\item \texttt{ozturk\_104.py}, \texttt{audit\_104.py}, \texttt{check\_104.py},
+\texttt{check\_104\_nolemma.py}: Theorem~\ref{thm:main}(1) and Remark~\ref{rem:checks}.
+\item \texttt{spectrum.py}, \texttt{audit\_spectrum.py}, \texttt{check\_spectrum.py},
+\texttt{check\_witnesses.py}: Proposition~\ref{prop:finite} and the systems used for
+Theorem~\ref{thm:spectrum}.
+\item \texttt{ozturk\_102.py}, \texttt{check\_102.py}, \texttt{split\_family.py}:
+Theorem~\ref{thm:split}.
+\item \texttt{binary.py}, \texttt{audit\_binary.py}, \texttt{check\_binary.py}:
+Theorem~\ref{thm:binary} and Table~\ref{tab:binary}.
+\item \texttt{Ozturk104.lean}: the formal witness of Remark~\ref{rem:lean}.
+\texttt{SplitCore.lean}: the congruence $hz\equiv ei'\pmod{uDh_{i'+1}}$ with $g\mid i'<u-1$ in
+the proof of Theorem~\ref{thm:split}(2), axioms \texttt{propext} and \texttt{Quot.sound}.
+\item \texttt{deletion.py}, \texttt{witness.py}, \texttt{m11\_family.py}: Theorem~\ref{thm:deletion}.
+\item \texttt{lean/codex-lean/}: the $118$ modules of Remark~\ref{rem:lean}, with
+\texttt{replay.py}, the module list and the replay log.
+\item \texttt{t1\_monotone.py}, \texttt{t2\_digit.py}, \texttt{frame\_exact.py}:
+Propositions~\ref{prop:monotone} and~\ref{prop:frame} (auxiliary).
+\end{itemize}
+The supplement identifier is
+\url{https://doi.org/10.5281/zenodo.25182508}.
+
+\section*{Acknowledgements}
+The AI systems described in Section~\ref{sec:method} are not authors. The author takes responsibility for the content of this work.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{PS} J. Pollard, \emph{Which integers can be the largest modulus of
+an irreducible cover?}, manuscript dated 27 November 2026,
+\href{https://github.com/jpollard-cs/open-math-agents/blob/d0e21ac225a5ca3f274071fbe9751cdc54a479f3/research/proof-manuscripts/covering-systems/erdos1189-largest-modulus-spectrum.md}{GitHub, revision d0e21ac}, §§2--3.
+\bibitem{PR} Codex, at the request of J. Pollard, \emph{Irreducible covers at
+every cardinality}, manuscript, November 2026,
+\href{https://github.com/jpollard-cs/open-math-agents/blob/d0e21ac225a5ca3f274071fbe9751cdc54a479f3/research/proof-manuscripts/covering-systems/reciprocal-sums/manuscript.tex}{GitHub, revision d0e21ac}, p.~1.
+\bibitem{PL} J. Pollard repository, \emph{Irreducible substitutions and a
+one-edge family}, §3 of \texttt{sparse-labels.tex},
+\href{https://github.com/jpollard-cs/open-math-agents/blob/bd0ba4e115686fe9c50eaaac36832ed3e34f6849/research/proof-manuscripts/covering-systems/sparse-labels/sparse-labels.tex}{GitHub, revision bd0ba4e}.
+\bibitem{Ad} Adenwalla, comment of 17 April 2026, 12:10, in
+\emph{Erd\H{o}s Problem \#1189 discussion},
+\url{https://www.erdosproblems.com/forum/thread/1189#post-5550}.
+\bibitem{ABGLLRW} R. Agrawal, P. Bhatia, K. Gupta, P. Lamb, A. Lott, A. Rice and C. R. Ward,
+\emph{Computations and observations on congruence covering systems}, Integers \textbf{24A} (2024),
+\#A1, \url{https://doi.org/10.5281/zenodo.11352544}; arXiv:2208.09720.
+\bibitem{Be} M. Benyovszky, \emph{Prescribing private points in irreducible covering sets},
+version 0.1.1, Zenodo, 13 December 2026, \url{https://doi.org/10.5281/zenodo.25166702}.
+Formal proof package, version 0.2.0, \url{https://doi.org/10.5281/zenodo.25226209}.
+\bibitem{EP1189} T. F. Bloom, \emph{Erdős Problem \#1189}, \url{https://www.erdosproblems.com/1189},
+accessed December 2026.
+\bibitem{FC} Google DeepMind, \emph{Formal Conjectures}, file
+\texttt{FormalConjectures/ErdosProblems/1189.lean}, revision \texttt{4213cf8f},
+\url{https://github.com/google-deepmind/formal-conjectures}.
+\bibitem{JS} S. Jenkin and R. J. Simpson, \emph{Composite covering systems of minimum cardinality},
+Integers \textbf{3} (2003), \#A13.
+\bibitem{Oz} E. Öztürk, \emph{Irreducible covering systems: the largest modulus, the maximal
+reciprocal sum, and exact values for at most nineteen moduli}, preprint, September 2026,
+\url{https://doi.org/10.13140/RG.2.2.16138.63684}.
+\bibitem{PP} Paratelligent Research Agent and J. Pickhardt, \emph{Irreducible covering sets: a
+solution of Erdős Problem 1189}, preprint, July 2026,
+\url{https://paratelligent.com/research/papers/irreducible-covering-sets-a-solution-of-erds-problem-1189-N4zQ0x6W/pdf}.
+\bibitem{SF} C. Snyder, \emph{Erdős Problem 1189}, Star Fleet Math verification report, 13 July 2026,
+\url{https://www.starfleetmath.com/}.
+\bibitem{LTS} Left to Solve, \emph{Erdős Problem 1189, part (iii)}, Lean formalisation, 2026,
+\url{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos1189.erdos_1189.parts.iii.lean}.
+\bibitem{ML} M. Leung, \emph{Erdős Problem 1189, part (iii)}, Lean proof,
+\url{https://github.com/miraleung/formal-conjectures-proofs}, commit \texttt{c1c94d8}, December 2026.
+\bibitem{Si} R. J. Simpson, \emph{Regular coverings of the integers by arithmetic progressions},
+Acta Arith. \textbf{45} (1985), 145--152.
+\end{thebibliography}
+
+\end{document}

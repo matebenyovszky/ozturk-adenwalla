@@ -1,0 +1,40 @@
+example: 11-set is a minimal cover; 9 of its moduli cover with new residues
+  delta^1: size 12 MIN, proper subset of size 10 covers
+  delta^2: size 13 MIN, proper subset of size 11 covers
+  delta^3: size 14 MIN, proper subset of size 12 covers
+  delta^4: size 15 MIN, proper subset of size 13 covers
+
+Exhaustive k<=10 with F(N)<=k-2 (no support filter):
+k=2 candidate sets 0  MIN sets 0  MIN but reducible 0  (0s)
+k=3 candidate sets 0  MIN sets 0  MIN but reducible 0  (0s)
+k=4 candidate sets 0  MIN sets 0  MIN but reducible 0  (0s)
+k=5 candidate sets 0  MIN sets 0  MIN but reducible 0  (0s)
+k=6 candidate sets 0  MIN sets 0  MIN but reducible 0  (0s)
+k=7 candidate sets 1  MIN sets 0  MIN but reducible 0  (0s)
+k=8 candidate sets 10  MIN sets 0  MIN but reducible 0  (0s)
+k=9 candidate sets 110  MIN sets 2  MIN but reducible 0  (3s)
+k=10 candidate sets 1309  MIN sets 28  MIN but reducible 0  (287s)
+
+Equality-lemma test, F(N)=k-1, k<=8:
+k=2 sets 0  MIN 0  MIN-but-reducible 0
+k=3 sets 0  MIN 0  MIN-but-reducible 0
+k=4 sets 0  MIN 0  MIN-but-reducible 0
+k=5 sets 1  MIN 1  MIN-but-reducible 0
+k=6 sets 7  MIN 4  MIN-but-reducible 0
+k=7 sets 43  MIN 15  MIN-but-reducible 0
+k=8 sets 320  MIN 65  MIN-but-reducible 0
+
+Positive control k=11, N=144 (the example's moduli + 11 other 11-subsets of divisors of 144):
+   (2, 3, 8, 9, 12, 16, 18, 24, 36, 72, 144) MIN reducible via (2, 3, 8, 9, 12, 16, 18, 24, 36, 72)
+   (2, 3, 6, 8, 12, 16, 24, 36, 48, 72, 144) not MIN 
+   (2, 3, 8, 9, 16, 18, 24, 36, 48, 72, 144) not MIN 
+   (2, 3, 4, 6, 8, 9, 12, 18, 24, 36, 48) not MIN 
+   (2, 3, 4, 8, 9, 12, 16, 24, 48, 72, 144) not MIN 
+   (2, 4, 6, 9, 16, 18, 24, 36, 48, 72, 144) not MIN 
+   (2, 4, 6, 8, 12, 16, 18, 24, 36, 72, 144) not MIN 
+   (2, 3, 6, 9, 16, 18, 24, 36, 48, 72, 144) not MIN 
+   (2, 3, 4, 9, 12, 16, 18, 24, 36, 48, 72) not MIN 
+   (2, 4, 6, 8, 9, 16, 24, 36, 48, 72, 144) not MIN 
+   (2, 3, 6, 8, 9, 12, 18, 36, 48, 72, 144) not MIN 
+   (3, 4, 6, 8, 9, 12, 16, 36, 48, 72, 144) not MIN 
+PASS (342s)

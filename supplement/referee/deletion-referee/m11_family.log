@@ -1,0 +1,42 @@
+(t,s)=(0,0) k=11 lcm=144 D=[2, 3, 8, 9, 12, 16, 18, 24, 36, 72, 144]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[72], [16, 144]]
+  eta=1 predicted min(2+s,1+2t)=1  successful single deletions: pt=[72] row=[72]  seconds=2.2
+  unfiltered M11 recheck: True
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (36, 35), (72, 53), (144, 89)]
+(t,s)=(0,1) k=12 lcm=288 D=[2, 3, 8, 9, 12, 16, 18, 24, 32, 36, 72, 288]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[72], [16, 32, 288]]
+  eta=1 predicted min(2+s,1+2t)=1  successful single deletions: pt=[72] row=[72]  seconds=9.3
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (32, 25), (36, 35), (72, 53), (288, 233)]
+(t,s)=(1,0) k=13 lcm=432 D=[2, 3, 8, 9, 12, 16, 18, 24, 27, 36, 54, 144, 216]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[16, 144], [27, 54, 216]]
+  eta=2 predicted min(2+s,1+2t)=2  successful single deletions: pt=[] row=[]  seconds=33.5
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (27, 26), (36, 35), (54, 35), (144, 89), (216, 125)]
+(t,s)=(0,2) k=13 lcm=576 D=[2, 3, 8, 9, 12, 16, 18, 24, 32, 36, 64, 72, 576]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[72], [16, 32, 64, 576]]
+  eta=1 predicted min(2+s,1+2t)=1  successful single deletions: pt=[72] row=[72]  seconds=48.1
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (32, 25), (36, 35), (64, 41), (72, 53), (576, 521)]
+(t,s)=(1,1) k=14 lcm=864 D=[2, 3, 8, 9, 12, 16, 18, 24, 27, 32, 36, 54, 216, 288]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[27, 54, 216], [16, 32, 288]]
+  eta=3 predicted min(2+s,1+2t)=3  successful single deletions: pt=[] row=[]  seconds=271.6
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (27, 26), (32, 25), (36, 35), (54, 17), (216, 197), (288, 233)]
+(t,s)=(0,3) k=14 lcm=1152 D=[2, 3, 8, 9, 12, 16, 18, 24, 32, 36, 64, 72, 128, 1152]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[72], [16, 32, 64, 128, 1152]]
+  eta=1 predicted min(2+s,1+2t)=1  successful single deletions: pt=[72] row=[72]  seconds=274.1
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (32, 25), (36, 35), (64, 41), (72, 53), (128, 9), (1152, 1097)]
+(t,s)=(2,0) k=15 lcm=1296 D=[2, 3, 8, 9, 12, 16, 18, 24, 27, 36, 54, 81, 144, 162, 648]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[16, 144], [27, 54, 81, 162, 648]]
+  eta=2 predicted min(2+s,1+2t)=2  successful single deletions: pt=[] row=[]  seconds=20358.6
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (27, 26), (36, 35), (54, 35), (81, 44), (144, 89), (162, 17), (648, 557)]
+(t,s)=(1,2) k=15 lcm=1728 D=[2, 3, 8, 9, 12, 16, 18, 24, 27, 32, 36, 54, 64, 216, 576]
+  #MIN subsets=3 matches lemma prediction: True
+  proper MIN subsets omit: [[27, 54, 216], [16, 32, 64, 576]]
+  eta=3 predicted min(2+s,1+2t)=3  successful single deletions: pt=[] row=[]  seconds=1241.2
+  MIN certificate (m:a): [(2, 0), (3, 1), (8, 3), (9, 5), (12, 9), (16, 1), (18, 11), (24, 15), (27, 26), (32, 25), (36, 35), (54, 17), (64, 9), (216, 197), (576, 233)]
+PASS

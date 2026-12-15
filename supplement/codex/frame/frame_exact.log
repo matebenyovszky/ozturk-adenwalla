@@ -1,0 +1,5 @@
+x=5 period=60 size=9 divisors=12 IRR
+x=7 period=420 size=15 divisors=24 IRR
+x=8 period=840 size=16 divisors=32 IRR
+x=9 period=2520 size=18 divisors=48 IRR
+PASS

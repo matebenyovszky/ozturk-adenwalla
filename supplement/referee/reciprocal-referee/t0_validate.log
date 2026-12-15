@@ -1,0 +1,7 @@
+k=5: I(k)=1 (published 1), S_max=4/3 (Ozturk 4/3)  [2.4s]
+k=6: I(k)=4 (published 4), S_max=17/12 (Ozturk 17/12)  [5.0s]
+k=7: I(k)=15 (published 15), S_max=35/24 (Ozturk 35/24)  [12.1s]
+k=8: I(k)=65 (published 65), S_max=14/9 (Ozturk 14/9)  [33.6s]
+k=9: I(k)=318 (published 318), S_max=17/10 (Ozturk 17/10)  [130.1s]
+decision engines used: {'dfs': 649, 'milp': 1374, 'undecided': 0}
+PASS

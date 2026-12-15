@@ -1,0 +1,39 @@
+  witness (8, 5, 5) recomputed r,s = (5, 5)
+  witness (8, 5, 8) recomputed r,s = (5, 8)
+  witness (8, 6, 6) recomputed r,s = (6, 6)
+  witness (8, 6, 7) recomputed r,s = (6, 7)
+  witness (8, 7, 7) recomputed r,s = (7, 7)
+  witness (8, 7, 8) recomputed r,s = (7, 8)
+  witness (9, 5, 5) recomputed r,s = (5, 5)
+  witness (9, 5, 9) recomputed r,s = (5, 9)
+  witness (9, 6, 6) recomputed r,s = (6, 6)
+  witness (9, 6, 9) recomputed r,s = (6, 9)
+  witness (9, 7, 7) recomputed r,s = (7, 7)
+  witness (9, 7, 8) recomputed r,s = (7, 8)
+  witness (9, 7, 9) recomputed r,s = (7, 9)
+  witness (9, 8, 8) recomputed r,s = (8, 8)
+  witness (9, 8, 9) recomputed r,s = (8, 9)
+  witness (9, 9, 9) recomputed r,s = (9, 9)
+  (6,6) witness (2, 3, 4, 6, 12) split 12: output MIN, no k-subset covers
+  (7,7) witness (2, 3, 4, 6, 8, 24) split 24: output MIN, no k-subset covers
+  (8,8) witness (2, 3, 4, 6, 8, 16, 48) split 48: output MIN, no k-subset covers
+  (9,9) witness (2, 3, 4, 6, 8, 9, 18, 72) split 72: output MIN, no k-subset covers
+  (10,10) witness (2, 3, 4, 5, 6, 10, 15, 20, 30) split 20: output MIN, no k-subset covers
+  (11,11) witness (2, 3, 4, 5, 6, 8, 10, 15, 20, 40) split 40: output MIN, no k-subset covers
+Part 2 PASS [0s]
+  digit family k=8 N=72 e=18: s over b = [5, 8]
+  digit family k=9 N=144 e=18: s over b = [5, 9]
+  digit family k=10 N=216 e=54: s over b = [5, 10]
+  digit family k=11 N=432 e=54: s over b = [5, 11]
+  digit family k=12 N=648 e=162: s over b = [5, 12]
+  digit family k=13 N=1296 e=162: s over b = [5, 13]
+  digit family k=14 N=1944 e=486: s over b = [5, 14]
+  digit family k=15 N=3888 e=486: s over b = [5, 15]
+  digit family k=16 N=5832 e=1458: s over b = [5, 16]
+  five-row family k=12 N=480: s over b = [5, 10]
+  five-row family k=13 N=960: s over b = [5, 11]
+  five-row family k=14 N=1920: s over b = [5, 12]
+  five-row family k=15 N=3840: s over b = [5, 13]
+  five-row family k=16 N=7680: s over b = [5, 14]
+Part 3 PASS
+PASS [0s]

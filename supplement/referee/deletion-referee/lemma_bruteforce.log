@@ -1,0 +1,24 @@
+skipped(collision) 1168
+('g=1', 'E', 'e in some MIN member', 'bijection holds') 104
+('g=1', 'E', 'trivial', 'bijection holds') 32
+('g=1', 'noE', 'e in some MIN member', 'FAILS') 112
+('g=1', 'noE', 'trivial', 'FAILS') 26
+('g=1', 'noE', 'trivial', 'bijection holds') 17
+('g=1', 'std', 'e in some MIN member', 'bijection holds') 428
+('g=1', 'std', 'trivial', 'bijection holds') 50
+('g=>1', 'E', 'trivial', 'FAILS') 1
+('g=>1', 'E', 'trivial', 'bijection holds') 2
+('g=>1', 'std', 'e in some MIN member', 'FAILS') 4
+('g=>1', 'std', 'trivial', 'FAILS') 2
+first failure per category (D, e, u, h, D', in M(D') not predicted, predicted not in M(D')):
+  ('g=>1', 'std', 'e in some MIN member') ((2, 3, 6, 8, 9, 12, 18, 72), 18, 2, (1, 9), (2, 3, 4, 6, 8, 9, 12, 36, 72), [[2, 3, 4, 6, 8, 9, 36, 72], [2, 3, 4, 6, 12], [2, 3, 4, 8, 9, 12, 36, 72], [2, 3, 6, 8, 9, 12, 36, 72], [2, 4, 6, 8, 9, 12, 36, 72]], [[2, 3, 4, 6, 8, 9, 12, 36, 72]])
+  ('g=1', 'noE', 'e in some MIN member') ((2, 3, 6, 8, 9, 12, 18, 72), 72, 2, (1, 3), (2, 3, 6, 8, 9, 12, 16, 18, 48), [[2, 3, 6, 8, 12, 16, 48]], [[2, 3, 6, 8, 9, 12, 16, 18, 48]])
+  ('g=1', 'noE', 'trivial') ((2, 3, 6, 8, 9, 12, 24, 72), 72, 2, (1, 3), (2, 3, 6, 8, 9, 12, 16, 24, 48), [[2, 3, 6, 8, 12, 16, 48], [2, 3, 6, 12, 16, 24, 48]], [])
+  ('g=>1', 'E', 'trivial') ((2, 3, 4, 6, 9, 12, 24), 24, 3, (2, 4, 8), (2, 3, 4, 6, 9, 12, 18, 36, 72), [[2, 3, 4, 6, 9, 18, 36], [2, 3, 4, 9, 12, 18, 36], [2, 3, 6, 9, 12, 18, 36], [2, 4, 6, 9, 12, 18, 36]], [])
+  ('g=>1', 'std', 'trivial') ((2, 3, 4, 5, 6, 10, 12, 30), 30, 4, (1, 3, 5, 15), (2, 3, 4, 5, 6, 8, 10, 12, 24, 40, 120), [[2, 3, 4, 6, 8, 24], [2, 3, 4, 8, 12, 24], [2, 3, 6, 8, 12, 24], [2, 4, 6, 8, 12, 24]], [])
+sets tested 154 seconds 122.0
+no counterexample with g=1 and E among h
+
+real	2m2.347s
+user	0m0.016s
+sys	0m0.031s
