@@ -5,9 +5,9 @@ authors:
   - family-names: Benyovszky
     given-names: Máté
     orcid: "https://orcid.org/0009-0001-5301-6140"
-version: "1.0.0"
-date-released: 2026-12-15
-doi: 10.5281/zenodo.25182508
-url: "https://zenodo.org/records/25182508"
+version: "2.0.0"
+date-released: 2026-12-17
+doi: 10.5281/zenodo.25344241
+url: "https://zenodo.org/records/25344241"
 repository-code: "https://github.com/matebenyovszky/ozturk-adenwalla"
 license: CC-BY-4.0

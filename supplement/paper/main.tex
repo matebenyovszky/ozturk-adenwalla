@@ -23,7 +23,7 @@
 \title[Minimal covering systems and irreducible covering sets]{Moduli of minimal covering systems need not form irreducible covering sets:\\ the threshold is eleven moduli}
 \author{M\'at\'e Benyovszky}
 \urladdr{\href{https://orcid.org/0009-0001-5301-6140}{https://orcid.org/0009-0001-5301-6140}}
-\date{15 December 2026}
+\date{Version 2, 17 December 2026}
 
 \begin{document}\raggedbottom
 
@@ -155,10 +155,8 @@ instance, which had not worked on them, refereed them with its own programs shar
 (\texttt{m11\_family.py} and the direct enumeration of all MIN sets of sizes $11$ and $12$).
 \item Lean: Codex wrote the formal proofs of Example~\ref{ex:11} and of the congruence step in
 the proof of Theorem~\ref{thm:split}(2), and a larger development that covers the results listed in
-Remark~\ref{rem:lean}. Claude rebuilt that development from scratch with the pinned versions,
-replayed every module with the kernel checker, and compared each formal statement with the paper.
-The remaining arguments are verified by the human-readable proofs and the computations of
-Section~\ref{sec:comp}.
+Remark~\ref{rem:lean}. Claude compared selected formal statements with the paper and independently replayed all 283 modules in the Lean kernel as part of a larger check of 338 modules. The proof scripts use the
+versions specified in the supplement. Section~\ref{sec:comp} describes the separate computations.
 \item Claude drafted the text. Codex reviewed parts of it and revised the attribution
 and the account of the supplementary material. The statements of Öztürk's
 problems were checked against the preprint~\cite{Oz}.
@@ -166,7 +164,7 @@ problems were checked against the preprint~\cite{Oz}.
 \end{itemize}
 The accompanying supplement contains the programs, logs, Lean sources and
 extracts from review reports listed in Section~\ref{sec:comp}. The identifier is
-\url{https://doi.org/10.5281/zenodo.25182508}.
+\url{https://doi.org/10.5281/zenodo.25344241}.
 
 The author directed the work and takes responsibility for the paper, but has not checked every
 proof step and computation personally. The verification consists of the cross-checks described
@@ -334,31 +332,43 @@ whose moduli form a proper subset of $M_{11}$ covers $\Z$. The reduction from $\
 is proved inside Lean, the finite checks use \texttt{decide +kernel}, and the axioms used are
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-The supplement also contains $118$ modules of a larger Lean development by Codex, the import
+The supplement also contains $283$ modules of a larger Lean development by Codex, the import
 closure of the statements below, with the same Lean and Mathlib versions. Its definitions of
 covering, MIN and IRR are those of the introduction, with distinct moduli greater than $1$, and \texttt{Erdos1189.irreducible\_iff} proves that IRR agrees
 with the definition \texttt{IsIrreducibleCoveringSet} of the Formal Conjectures project~\cite{FC}.
-Every module was compiled from scratch and replayed by the kernel checker; the axioms are
+The reproduction script compiles the modules and replays them with the kernel checker.
+The permitted axioms are
 \texttt{propext}, \texttt{Quot.sound} and, in most cases, \texttt{Classical.choice}. The
 following are kernel-checked:
 \begin{itemize}
 \item Theorem~\ref{thm:main}: \texttt{allMinimal\_iff} and \texttt{ozturk104\_iff};
-\item Theorem~\ref{thm:split}: part~(1) by \texttt{splitLower} and \texttt{coprimeSplit}, part~(2)
-by \texttt{shortSplit}, part~(3) by \texttt{SplitEight.counterexample} and \texttt{smallSplit};
+\item Theorem~\ref{thm:spectrum}: \texttt{Rho.fullSpectrum} gives the possible sizes,
+and \texttt{Rho.sixIff} characterizes the six sets. The files \texttt{RhoEmbedding}
+and \texttt{RhoEmbed} give the embedding results;
+\item Theorem~\ref{thm:split}: the proofs of part~(1) are \texttt{splitLower} and
+\texttt{coprimeSplit}. For part~(2), \texttt{GridCover.shortSplit} constructs a bounded
+subcover for every sufficiently large input size. For part~(3), \texttt{smallSplit}
+handles up to seven moduli and \texttt{SplitEight.counterexample} supplies the example at eight;
 \item Theorem~\ref{thm:binary}: parts~(1), (3) and~(4) by \texttt{partOne}, \texttt{partThree}
-with the range lemmas, and \texttt{partFour}; in part~(2) the seven listed pairs occur;
+with the range lemmas, and \texttt{partFour}; part~(2) by \texttt{BinarySizes.partTwo};
 \item Lemma~\ref{lem:block}: \texttt{Block.correspondence} and \texttt{Block.order};
-\item Theorem~\ref{thm:deletion}, existence for every $k\ge13$: \texttt{adenwalla};
+\item Theorem~\ref{thm:deletion}: \texttt{adenwalla} for existence and
+\texttt{AuditData.exactThreshold} for the equivalence;
 \item Propositions~\ref{prop:monotone} and~\ref{prop:frame}: \texttt{increase},
 \texttt{proposition23}, \texttt{monoStrong} and \texttt{proposition24} (for $x\ge4$);
-\item the lower limit $\ge\frac12$ in Theorem~\ref{thm:liminf}, and Remark~\ref{rem:explicit} in
-the stronger form $S_{\max}(k)>\frac12\log k$ for $k\ge5$, whose proof is not reproduced here:
-\texttt{Erdos1189.lowerLimit} and \texttt{Erdos1189.halfLog}.
+\item Theorem~\ref{thm:liminf}: \texttt{Erdos1189.secondOrder} with explicit loss $6$ for
+every $k\ge5$, together with \texttt{Erdos1189.lowerLimit} and
+\texttt{Erdos1189.upperLimit}. The file \texttt{SecondLimit.lean} also gives an explicit
+cutoff for the normalized surplus. For Remark~\ref{rem:explicit},
+\texttt{Erdos1189.halfLog} proves the stronger bound $S_{\max}(k)>\frac12\log k$
+for $k\ge5$.
 \end{itemize}
-Outside this Lean subset are Theorem~\ref{thm:spectrum}, the exclusions in
-Theorem~\ref{thm:binary}(2), the minimality of $13$ in Theorem~\ref{thm:deletion}, the
-second-order term and upper limit in Theorem~\ref{thm:liminf}, and the finite search programs.
-The proofs appear in the text, and Section~\ref{sec:comp} describes the computations.
+The supplement's \texttt{STATEMENTS.md} lists the fully qualified names and source
+locations. The \texttt{Audit}, \texttt{Extremal} and
+\texttt{Odd} families enter as proof dependencies. We make no independent claim here
+for their further classification results. The formal proofs verify the stated conclusions.
+Section~\ref{sec:comp} describes separate search programs whose implementations are
+outside the scope of the formal verification.
 \end{remark}
 
 \begin{remark}\label{rem:checks}
@@ -1095,13 +1105,13 @@ Theorem~\ref{thm:binary} and Table~\ref{tab:binary}.
 \texttt{SplitCore.lean}: the congruence $hz\equiv ei'\pmod{uDh_{i'+1}}$ with $g\mid i'<u-1$ in
 the proof of Theorem~\ref{thm:split}(2), axioms \texttt{propext} and \texttt{Quot.sound}.
 \item \texttt{deletion.py}, \texttt{witness.py}, \texttt{m11\_family.py}: Theorem~\ref{thm:deletion}.
-\item \texttt{lean/codex-lean/}: the $118$ modules of Remark~\ref{rem:lean}, with
+\item \texttt{lean/codex-lean/}: the $283$ modules of Remark~\ref{rem:lean}, with
 \texttt{replay.py}, the module list and the replay log.
 \item \texttt{t1\_monotone.py}, \texttt{t2\_digit.py}, \texttt{frame\_exact.py}:
 Propositions~\ref{prop:monotone} and~\ref{prop:frame} (auxiliary).
 \end{itemize}
 The supplement identifier is
-\url{https://doi.org/10.5281/zenodo.25182508}.
+\url{https://doi.org/10.5281/zenodo.25344241}.
 
 \section*{Acknowledgements}
 The AI systems described in Section~\ref{sec:method} are not authors. The author takes responsibility for the content of this work.

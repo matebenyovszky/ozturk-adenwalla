@@ -37,7 +37,8 @@ env["LEAN_PATH"] = os.pathsep.join([
       if p and p != "."),
 ])
 
-with tempfile.TemporaryDirectory(dir=root) as work:
+# Keep interrupted builds outside the distributed source tree.
+with tempfile.TemporaryDirectory(prefix="p1-replay-") as work:
     def run(*cmd):
         p = subprocess.run(
             cmd, cwd=work, env=env, stdout=subprocess.PIPE,
@@ -60,6 +61,7 @@ with tempfile.TemporaryDirectory(dir=root) as work:
         lines = re.findall(r"depends on axioms: \[([^\]]*)\]", s)
         if (
             ("does not depend on any axioms" not in s and not lines)
+            or len(lines) + s.count("does not depend on any axioms") != src.read_text(encoding="utf-8-sig").count("#print axioms")
             or "sorryAx" in s
             or any(set(x.split(", ")) - {"propext", "Classical.choice", "Quot.sound"}
                    for x in lines)

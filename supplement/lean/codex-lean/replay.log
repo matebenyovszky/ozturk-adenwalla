@@ -3,11 +3,11 @@ Checking FactorialLog
 Checking Grid
 'Grid.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Normalize
-'Residues.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Residues.normalizeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Ozturk104
 'Deletion.Frame.logLowerStrong' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Frame.logLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ozturk104
+'Residues.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Residues.normalizeAll' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking PermLabels
 'Ozturk104.minimal_big' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ozturk104.covers_small' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,21 +24,31 @@ Checking Transfer
 'Deletion.moveFibres' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.extractMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Labels
 Checking Bridge
+Checking Labels
 'Residues.labelCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Seed
+Checking Search
 'Deletion.pairHoles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.fromTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Seed
+'Deletion.restrictSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperFactor
 'Deletion.Seed.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Seed.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Converse
 Checking Essential
-'Deletion.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deletion.largeSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Residues.Split.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Residues.Split.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Residues.Split.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperMertens
+'Deletion.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.largeSubset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.lowerW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.lowerVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.upperW' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Block
 Checking Example120
 'Residues.Example120.exampleSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -46,8 +56,13 @@ Checking Example120
 Checking JointRange
 'Deletion.Block.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Block.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperBands
 'Residues.rangeClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Residues.jointRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.cutMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.bandMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.cutW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.bandW' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BlockOrder
 'Deletion.Block.order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Block.correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -66,8 +81,8 @@ Checking Spectrum
 Checking Irreducible
 'Deletion.Block.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.labelledBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Monotone
 Checking Digit
+Checking Monotone
 'Deletion.Digit.strictDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -86,8 +101,8 @@ Checking Five
 'Deletion.Digit.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Five.irr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking GridCover
 Checking DigitBound
+Checking GridCover
 'Deletion.Digit.heights' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.jenkinSimpson' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -114,9 +129,9 @@ Checking Dyadic
 Checking FramePeriod
 'Deletion.dyadic16' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking GridDisplay
-'Deletion.GridCover.Available' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking PeriodBound
 'Deletion.Frame.Period.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PeriodBound
+'Deletion.GridCover.Available' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking SplitEight
 'Deletion.SplitEight.minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.SplitEight.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -126,8 +141,8 @@ Checking SplitEight
 'Deletion.Digit.smallPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.periods' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.rawCount' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking FiveObstruction
 Checking ErdosBridge
+Checking FiveObstruction
 'Deletion.oneClass' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.fiveObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking FourPeriods
@@ -158,8 +173,8 @@ Checking Threshold
 'Deletion.Digit.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Frame
 Checking BinaryLevels
+Checking Frame
 'Deletion.BinaryTail.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinaryTail.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking GridModuli
@@ -182,11 +197,11 @@ Checking FrameLog
 'Deletion.BinarySizes.descendFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Sizes.doubleStep' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking FreshSplit
-'Deletion.GridCover.freshSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking GridFamily
 'Deletion.Frame.frameLog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Frame.batchLogReal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Frame.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GridFamily
+'Deletion.GridCover.freshSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking ThroughEight
 'Deletion.GridCover.paperWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.GridCover.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -201,8 +216,8 @@ Checking Triangular
 'Deletion.Frame.chooseSize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Frame.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Frame.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Margins
 Checking BinaryDisplay
+Checking Margins
 'Deletion.BinarySizes.doubleIrr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.atLeastFive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.small' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -213,10 +228,18 @@ Checking Prescribed
 Checking Refined
 'Deletion.GridCover.prescribedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.GridCover.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking TowerLegal
+Checking SecondCost
 'Deletion.Digit.passesOfMin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.refinedThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondPick
+'Deletion.Frame.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Frame.costBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondProduct
+'Deletion.Frame.costUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Frame.lastAffordable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TowerLegal
 'Deletion.GridCover.Legal.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Frame.finiteProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryPropagate
 Checking BinarySlice
 'Deletion.BinarySizes.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -230,17 +253,22 @@ Checking HalfLog
 Checking Nine
 'Deletion.Digit.ninePeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.twoSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking ShortCover
+Checking SecondGain
 'Erdos1189.large40' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1189.halfLog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1189.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1189.bestConstant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1189.T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondInterpolate
+'Deletion.Frame.harmonicGamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Frame.gainBatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortCover
+'Deletion.Frame.interpolateLog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.GridCover.towerParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.GridCover.startShort' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.GridCover.moveHit' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking BinaryLimit
 Checking BinaryHole
+Checking BinaryLimit
 'Deletion.BinarySizes.countLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryRigid
 'Deletion.BinaryTail.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -256,19 +284,38 @@ Checking LowerLimit
 'Deletion.BinarySizes.third' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.commonTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Tower
+Checking SecondFrame
 'Erdos1189.upperAux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos1189.lowerLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tower
+'Deletion.Frame.totalError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Frame.secondFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.GridCover.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.GridCover.shortSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryChildren
+Checking ExtremalFamily
+ExtremalFamily.lean:68:4: warning: Try this: intro W l r S h
+'Deletion.Extremal.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.countParams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.countThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.candidateCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking LastFour
-'Deletion.Digit.primeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deletion.Digit.finalFour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.holes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.openChild' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.closedChild' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondOrder
+'Deletion.Digit.primeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Digit.finalFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperBlocks
+'Erdos1189.secondExplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.secondOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperRetained
+'Erdos1189.Upper.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.blockUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.blockLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.retainedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryForced
 Checking BinaryTernary
 'Deletion.BinarySizes.Display.longHit' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -276,57 +323,121 @@ Checking BinaryTernary
 'Deletion.BinarySizes.Display.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking PinTwelve
+Checking ExtremalPeriod
 'Deletion.BinarySizes.moveThird' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.extraLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PinTwelve
+'Deletion.Extremal.exactPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.extremalIrr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.familyPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.familyGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.primeCandidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondLimit
 'Deletion.Pin.existsSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Pin.liftThree' depends on axioms: [propext, Quot.sound]
 'Deletion.Pin.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking PinClear
+Checking UpperLoss
+'Erdos1189.surplusCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.surplusEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.finiteUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryGap
-'Deletion.Pin.clearOfMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtremalRank
+'Deletion.Extremal.rankExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.sideOrZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.sideIff' depends on axioms: [propext, Quot.sound]
+Checking PinClear
 'Deletion.BinarySizes.Display.omit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.freeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.threeValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperGrid
+'Deletion.Pin.clearOfMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.gridLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.gridSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryRestriction
-Checking PinShapes
+Checking ExtremalScheme
 'Deletion.BinarySizes.Display.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.extraFree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PinShapes
+'Deletion.Extremal.Scheme.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperSelection
 'Deletion.Digit.nineShape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.tenShape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.disjointBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.selectedLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.bandLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.Upper.totalLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryShape
 Checking Column
 'Deletion.BinarySizes.Display.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Shape.display' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Shape.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtremalAnchor
 'Deletion.Digit.column' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.liftColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtremalMinimal
+'Deletion.Extremal.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.Anchor.opened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.Anchor.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking UpperLimit
+'Deletion.Extremal.minimalFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.primeFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.upperEffective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.upperCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.upperEventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1189.upperLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryFree
 Checking BinaryGrow
 'Deletion.BinarySizes.Shape.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Shape.both' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Carrier.step' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking NeedTwo
+Checking ExtremalClassification
 'Deletion.BinarySizes.Display.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Display.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NeedTwo
+'Deletion.Extremal.Anchor.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.Anchor.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddFamilyCard
 'Deletion.Digit.needTwo72' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.needTwo108' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddRows
+'Deletion.Extremal.lateCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.familyCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.OddRows.countRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddAnchor
 Checking SixPairs
 'Deletion.Digit.noTen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.pairCount' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.sixAndTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.Anchor.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.Anchor.subset' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking FivePairs
+Checking OddTop
+'Deletion.Extremal.TwoShapes.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.rowBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Pin.thirtySix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Pin.blockNine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.fiveAndTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddClassification
 Checking TwoPairs
+'Deletion.Extremal.TwoShapes.describe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.exactFamilies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Pin.blockFour' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.twoPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddEnumerate
 Checking ThroughNine
+'Deletion.Extremal.TwoShapes.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.existsIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.feeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.halfLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.pairSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -390,67 +501,574 @@ Checking ScalarBound
 Checking ScalarFinite
 'Deletion.Digit.Scalar.finiteCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.Digit.Scalar.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking ScalarFiniteThreshold
 Checking BinaryCertificate
+Checking ScalarFiniteThreshold
 'Deletion.ozturk104_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.allMinimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.freeLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.fixedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking BinaryNine
 Checking BinaryEight
-'Deletion.BinarySizes.Seed9_5.pair9_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deletion.BinarySizes.Seed9_6.pair9_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deletion.BinarySizes.Seed9_7.pair9_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deletion.BinarySizes.Seed9_8.pair9_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Deletion.BinarySizes.Seed10_6.pair10_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking BinarySixty
+Checking AuditData
+'Deletion.AuditData.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinaryNine
 'Deletion.BinarySizes.Seed8_5.pair8_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Seed8_5.pair8_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Seed8_6.pair8_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Seed8_6.pair8_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Seed8_7.pair8_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Seed8_7.pair8_7_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BinarySixty
+'Deletion.BinarySizes.Seed9_5.pair9_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.Seed9_6.pair9_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.Seed9_7.pair9_7_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.Seed9_8.pair9_8_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.Seed10_6.pair10_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.periodLower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Seed9_9.pair9_9_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditDeny
+Checking AuditGraph
+'Deletion.AuditData.denySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditPositives0
+'Deletion.AuditData.starting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.smallSize' depends on axioms: [propext, Quot.sound]
+'Deletion.AuditData.testRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditPositives1
+'Deletion.AuditData.positive00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSix
+'Deletion.AuditData.positive13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditTargets0
+'Deletion.AuditData.positive26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.positive31' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditTargets1
+'Deletion.AuditData.target00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditTargets2
+'Deletion.AuditData.target20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target39' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditTargets3
+'Deletion.AuditData.target40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target43' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target47' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target55' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target59' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryAll
+'Deletion.AuditData.target60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target65' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target68' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target72' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target74' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.target78' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Carrier.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.eightWitnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.nineDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.partThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditChecked
+Checking AuditCapacity
+'Deletion.AuditData.popLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.fitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNeg0
+'Deletion.AuditData.neg00' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg03' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg04' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg05' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg06' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNeg1
+'Deletion.AuditData.neg07' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg08' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg09' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNeg2
+'Deletion.AuditData.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNeg3
+'Deletion.AuditData.neg14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNeg4
+'Deletion.AuditData.neg21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNeg5
+'Deletion.AuditData.neg35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg39' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg41' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryDiscount
+'Deletion.AuditData.neg28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.neg34' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Twelve.start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.discounted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.partFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditExclude
+Checking AuditSmall
+'Deletion.AuditData.ruleOutSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.noMin' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking BinaryRanges
+'Deletion.AuditData.smallStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.smallAudit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.Occurs.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.diagonalRange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.freeRange' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Deletion.BinarySizes.fixedRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNoMin05
+Checking AuditNoMin29
+'Deletion.AuditData.nm29' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNoMin42
+'Deletion.AuditData.nm05' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNoMin61
+'Deletion.AuditData.nm42' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNoMin71
+'Deletion.AuditData.nm71' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditPeriodScreen
+'Deletion.AuditData.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSpread
+'Deletion.AuditData.nm61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSteps
+'Deletion.AuditData.spreadSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EightScreen
+'Deletion.AuditData.allnegList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.allposList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.tableSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EightSibling
+'Deletion.BinarySizes.screen8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.choices8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.Display.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddPath
+OddPath.lean:18:17: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Deletion.Extremal.TwoShapes.privateMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.sameHalf' depends on axioms: [propext, Quot.sound]
+'Deletion.Extremal.TwoShapes.hitMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.sibling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.siblingParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditCertified
+Checking AuditRemaining
+AuditCertified.lean:80:48: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.forall_mem_cons, and_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Deletion.AuditData.certifySound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EightBranches
+'Deletion.AuditData.allSteps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.subCatalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.largeAudit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EightRows
+'Deletion.BinarySizes.takeParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.leaveParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.sixBoth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddStrip
+'Deletion.BinarySizes.lowColumnBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.noTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.sixCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditExcluded
+Checking AuditSource00
+'Deletion.AuditData.exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource01
+'Deletion.AuditData.src00' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource02
+'Deletion.AuditData.src01' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource03
+'Deletion.AuditData.src02' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource04
+'Deletion.AuditData.src03' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource06
+'Deletion.AuditData.src04' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource07
+'Deletion.AuditData.src07' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource08
+'Deletion.AuditData.src08' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource12
+'Deletion.AuditData.src06' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource14
+'Deletion.AuditData.src14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource15
+'Deletion.AuditData.src15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource16
+'Deletion.AuditData.src16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource20
+'Deletion.AuditData.src12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource22
+'Deletion.AuditData.src22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource26
+'Deletion.AuditData.src20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource37
+'Deletion.AuditData.src26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource38
+'Deletion.AuditData.src37' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource39
+'Deletion.AuditData.src38' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource40
+'Deletion.AuditData.src39' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource41
+'Deletion.AuditData.src40' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource43
+'Deletion.AuditData.src41' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource44
+'Deletion.AuditData.src44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource45
+'Deletion.AuditData.src45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource49
+'Deletion.AuditData.src43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource51
+'Deletion.AuditData.src51' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource52
+'Deletion.AuditData.src49' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource53
+'Deletion.AuditData.src52' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource54
+'Deletion.AuditData.src53' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource55
+'Deletion.AuditData.src54' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource56
+'Deletion.AuditData.src56' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource57
+'Deletion.AuditData.src55' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource58
+'Deletion.AuditData.src57' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource59
+'Deletion.AuditData.src58' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource60
+'Deletion.AuditData.src59' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource62
+'Deletion.AuditData.src60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource63
+'Deletion.AuditData.src63' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource64
+'Deletion.AuditData.src64' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSource68
+'Deletion.AuditData.src62' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EightComplete
+'Deletion.BinarySizes.Display.belowNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.sixSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.BinarySizes.partTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddSaturated
+'Deletion.Extremal.TwoShapes.privateCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Extremal.TwoShapes.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.src68' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNine
+'Deletion.AuditData.auditNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.noShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditRemaining35
+'Deletion.AuditData.remaining35' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditPeriod
+'Deletion.AuditData.noShortDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.candidatePeriods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.byPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditLeast
+Checking AuditTrial
+'Deletion.AuditData.singleOfLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.leastConditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.finishTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.runTrial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditDone216
+Checking AuditDone108
+'Deletion.AuditData.done108' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditDone36
+'Deletion.AuditData.done36' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditDone60
+'Deletion.AuditData.done60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditDone72
+'Deletion.AuditData.done72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditDone90
+'Deletion.AuditData.done90' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditNine144
+'Deletion.AuditData.nine144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.done216' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditFour
+Checking AuditTen144
+'Deletion.AuditData.fourLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.nineLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.ten144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.done144' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditEleven
+Checking AuditPieces
+'Deletion.AuditData.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditProjections
+'Deletion.AuditData.catNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.unconditionalNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.singleEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.exactThroughEleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.sourceChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.allProjections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.deletionSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.deletionThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice120_0
+Checking AuditSlice120_1
+'Deletion.AuditData.slice120_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice120_2
+'Deletion.AuditData.slice120_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice120_3
+'Deletion.AuditData.slice120_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice120_4
+'Deletion.AuditData.slice120_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice120_5
+'Deletion.AuditData.slice120_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice120_6
+'Deletion.AuditData.slice120_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice120_7
+'Deletion.AuditData.slice120_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_0
+'Deletion.AuditData.slice288_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_1
+'Deletion.AuditData.slice120_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_2
+'Deletion.AuditData.slice288_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_3
+'Deletion.AuditData.slice288_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_4
+'Deletion.AuditData.slice288_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_5
+'Deletion.AuditData.slice288_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_6
+'Deletion.AuditData.slice288_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditSlice288_7
+'Deletion.AuditData.slice288_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditTwo
+'Deletion.AuditData.twoLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.exactIfTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.thresholdIfTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoBounds
+'Deletion.AuditData.slice288_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.shortSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.leastNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.throughTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditDone288
+Checking AuditDone120
+'Deletion.AuditData.done120' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoDouble
+'Deletion.AuditData.done288' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoGrow
+'Deletion.Rho.doubleLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+RhoGrow.lean:44:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Deletion.Rho.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.allNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoSpectrum
+Checking AuditOne
+'Deletion.AuditData.oneLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.exactIfOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.thresholdIfOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoWitness
+'Deletion.Rho.fromTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.rhoSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.witness13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AuditFinal
+Checking RhoEmbed
+'Deletion.AuditData.fullCatalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.exactSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.AuditData.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.sixPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.exactlyFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoExtension
+'Deletion.Rho.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.sixOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoStep120
+Checking RhoLate
+'Deletion.Rho.lateCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.noEarly' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoStep144
+'Deletion.Rho.step144' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoStep216
+'Deletion.Rho.step216' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoStep288
+'Deletion.Rho.step120' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.step288' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoLate144
+Checking RhoIf
+'Deletion.Rho.sixIfOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.notTenIfOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.spectrumIfOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoLate288
+'Deletion.Rho.late144' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoLate432
+'Deletion.Rho.late288' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoLate576
+'Deletion.Rho.late432' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.late576' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoFinal
+'Deletion.Rho.sixIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.notTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Deletion.Rho.fullSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RhoEmbedding
+'Deletion.Rho.exactEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Grid
-replaying FactorialLog
 replaying Normalize
 replaying Ozturk104
+replaying FactorialLog
 replaying PermLabels
 replaying SmoothPart
 replaying Transfer
 replaying Bridge
 replaying Labels
+replaying Search
 replaying Seed
 replaying Converse
 replaying Essential
+replaying UpperFactor
 replaying Block
+replaying UpperMertens
 replaying Example120
 replaying JointRange
 replaying BlockOrder
+replaying UpperBands
 replaying Grow
 replaying Parity
 replaying Spectrum
 replaying Irreducible
 replaying Digit
-replaying SplitBound
 replaying Monotone
+replaying SplitBound
 replaying Axes
 replaying Five
 replaying DigitBound
@@ -466,8 +1084,8 @@ replaying SplitEight
 replaying PeriodBound
 replaying ErdosBridge
 replaying FiveObstruction
-replaying FourPeriods
 replaying FrameRows
+replaying FourPeriods
 replaying GridRealize
 replaying NoTwo
 replaying Prefix
@@ -480,70 +1098,231 @@ replaying GridSplit
 replaying SixObstruction
 replaying SmallSplit
 replaying BinarySizes
-replaying FrameLog
 replaying FreshSplit
+replaying FrameLog
 replaying GridFamily
 replaying ThroughEight
 replaying TowerStep
 replaying Triangular
 replaying BinaryDisplay
-replaying Margins
 replaying Prescribed
+replaying Margins
 replaying Refined
+replaying SecondCost
+replaying SecondPick
 replaying TowerLegal
+replaying SecondProduct
 replaying BinaryPropagate
 replaying BinarySlice
 replaying Nine
 replaying HalfLog
-replaying ShortCover
+replaying SecondGain
+replaying SecondInterpolate
 replaying BinaryHole
 replaying BinaryLimit
+replaying ShortCover
 replaying BinaryRigid
 replaying BinarySeeds
 replaying LowerLimit
+replaying SecondFrame
 replaying Tower
 replaying BinaryChildren
+replaying ExtremalFamily
 replaying LastFour
+replaying SecondOrder
+replaying UpperBlocks
 replaying BinaryForced
+replaying UpperRetained
 replaying BinaryTernary
+replaying ExtremalPeriod
 replaying PinTwelve
+replaying SecondLimit
+replaying UpperLoss
 replaying BinaryGap
+replaying ExtremalRank
 replaying PinClear
 replaying BinaryRestriction
+replaying UpperGrid
+replaying ExtremalScheme
 replaying PinShapes
 replaying BinaryShape
+replaying UpperSelection
 replaying Column
+replaying ExtremalAnchor
+replaying ExtremalMinimal
 replaying BinaryFree
+replaying UpperLimit
 replaying BinaryGrow
+replaying ExtremalClassification
+replaying OddFamilyCard
 replaying NeedTwo
+replaying OddRows
+replaying OddAnchor
 replaying SixPairs
 replaying FivePairs
+replaying OddTop
+replaying OddClassification
 replaying TwoPairs
+replaying OddEnumerate
 replaying ThroughNine
 replaying SixtyGaps
 replaying LastOne
 replaying Base144
 replaying High144
 replaying Low144
-replaying Parity144
 replaying NeedTwo144
+replaying Parity144
 replaying Repeated144
 replaying FixedLifts
 replaying Chains144
 replaying PairFee144
 replaying Residual144
 replaying ScalarMiddle
-replaying ScalarTop
 replaying ScalarCore
+replaying ScalarTop
 replaying ScalarColumn
 replaying ScalarBound
 replaying BinaryCertificate
-replaying ScalarFiniteThreshold
 replaying ScalarFinite
+replaying ScalarFiniteThreshold
+replaying AuditData
 replaying BinaryEight
 replaying BinaryNine
 replaying BinarySixty
+replaying AuditDeny
+replaying AuditGraph
+replaying AuditPositives0
+replaying AuditSix
+replaying AuditPositives1
+replaying AuditTargets0
+replaying AuditTargets1
+replaying AuditTargets3
+replaying AuditTargets2
 replaying BinaryAll
+replaying AuditCapacity
+replaying AuditNeg0
+replaying AuditNeg1
+replaying AuditNeg2
+replaying AuditChecked
+replaying AuditNeg3
+replaying AuditNeg4
+replaying AuditNeg5
 replaying BinaryDiscount
+replaying AuditExclude
+replaying AuditSmall
 replaying BinaryRanges
+replaying AuditNoMin29
+replaying AuditNoMin05
+replaying AuditNoMin42
+replaying AuditNoMin71
+replaying AuditPeriodScreen
+replaying AuditNoMin61
+replaying AuditSpread
+replaying AuditSteps
+replaying EightScreen
+replaying EightSibling
+replaying OddPath
+replaying AuditCertified
+replaying AuditRemaining
+replaying EightBranches
+replaying EightRows
+replaying OddStrip
+replaying AuditExcluded
+replaying AuditSource01
+replaying AuditSource00
+replaying AuditSource02
+replaying AuditSource03
+replaying AuditSource04
+replaying AuditSource07
+replaying AuditSource08
+replaying AuditSource06
+replaying AuditSource14
+replaying AuditSource15
+replaying AuditSource16
+replaying AuditSource12
+replaying AuditSource22
+replaying AuditSource20
+replaying AuditSource26
+replaying AuditSource37
+replaying AuditSource38
+replaying AuditSource39
+replaying AuditSource40
+replaying AuditSource41
+replaying AuditSource44
+replaying AuditSource45
+replaying AuditSource43
+replaying AuditSource51
+replaying AuditSource49
+replaying AuditSource52
+replaying AuditSource53
+replaying AuditSource54
+replaying AuditSource56
+replaying AuditSource55
+replaying AuditSource57
+replaying AuditSource58
+replaying AuditSource59
+replaying AuditSource60
+replaying AuditSource63
+replaying AuditSource64
+replaying AuditSource62
+replaying EightComplete
+replaying OddSaturated
+replaying AuditNine
+replaying AuditSource68
+replaying AuditRemaining35
+replaying AuditPeriod
+replaying AuditLeast
+replaying AuditTrial
+replaying AuditDone108
+replaying AuditDone36
+replaying AuditDone60
+replaying AuditDone72
+replaying AuditDone90
+replaying AuditNine144
+replaying AuditFour
+replaying AuditDone216
+replaying AuditEleven
+replaying AuditPieces
+replaying AuditProjections
+replaying AuditSlice120_0
+replaying AuditTen144
+replaying AuditSlice120_1
+replaying AuditSlice120_2
+replaying AuditSlice120_4
+replaying AuditSlice120_3
+replaying AuditSlice120_5
+replaying AuditSlice120_6
+replaying AuditSlice288_0
+replaying AuditSlice120_7
+replaying AuditSlice288_1
+replaying AuditSlice288_2
+replaying AuditSlice288_3
+replaying AuditSlice288_4
+replaying AuditSlice288_5
+replaying AuditSlice288_6
+replaying AuditTwo
+replaying RhoBounds
+replaying AuditDone120
+replaying AuditSlice288_7
+replaying AuditDone288
+replaying RhoDouble
+replaying RhoGrow
+replaying AuditOne
+replaying RhoSpectrum
+replaying RhoWitness
+replaying AuditFinal
+replaying RhoEmbed
+replaying RhoExtension
+replaying RhoLate
+replaying RhoStep144
+replaying RhoStep216
+replaying RhoStep120
+replaying RhoIf
+replaying RhoLate144
+replaying RhoStep288
+replaying RhoLate288
+replaying RhoLate576
+replaying RhoFinal
+replaying RhoEmbedding
+replaying RhoLate432
 PASS

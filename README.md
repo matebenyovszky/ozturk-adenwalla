@@ -1,12 +1,16 @@
 # Moduli of minimal covering systems need not form irreducible covering sets: the threshold is eleven moduli
 
-[Máté Benyovszky](https://orcid.org/0009-0001-5301-6140) · Preprint v1 · 15 December 2026
+[Máté Benyovszky](https://orcid.org/0009-0001-5301-6140) · Preprint v2 · 17 December 2026
 
-[Read the PDF](supplement/paper/main.pdf) · [Cite the Zenodo record](https://doi.org/10.5281/zenodo.25182508) · [Download the release](https://github.com/matebenyovszky/ozturk-adenwalla/releases/tag/v1.0.0)
+[Read the PDF](supplement/paper/main.pdf) · [Cite the Zenodo record](https://doi.org/10.5281/zenodo.25344241) · [Download the release](https://github.com/matebenyovszky/ozturk-adenwalla/releases/tag/v2.0.0)
 
 In a minimal covering system, deleting any one congruence leaves some integers uncovered. Could a proper subset of the moduli cover all integers if we chose new residues? The answer is no through ten distinct moduli. At eleven, exactly six sets admit such a cover. The paper gives an explicit example with least common multiple 144.
 
 The paper also answers Öztürk’s question about splitting a modulus and Adenwalla’s question about deletion. Eight is the smallest input size for which a binary split can produce a reducible set. Starting at thirteen moduli, there are minimal non-irreducible sets for which no single deletion leaves the moduli of a minimal covering system.
+
+## What changed in version 2
+
+The [first version](https://doi.org/10.5281/zenodo.25182508) included 118 Lean modules. Version 2 preserves the mathematical statements and proofs in the paper and expands the Lean project to 283 modules. The additions cover the spectrum in Theorem 3, the exclusions in Theorem 18(2), the sharp threshold in Theorem 22 and the bounds in Theorem 25. The [statement map](supplement/lean/codex-lean/STATEMENTS.md) links to the corresponding Lean declarations. The [module inventory](supplement/lean/codex-lean/SOURCE-GROUPS.tsv) identifies the original and additional sources.
 
 ## Check the results
 
@@ -21,10 +25,11 @@ python -B replay_all.py
 
 By default, the script selects programs estimated to take at most 15 minutes each. Use `--all` for the full computation, which includes several multi-hour searches.
 
-For the [118-module Lean development](supplement/lean/codex-lean/README.md), start at the repository root with Lean 4.33.1 available through elan.
+For the [283-module Lean development](supplement/lean/codex-lean/README.md), start at the repository root with Lean 4.33.1 available through elan.
 
 ```sh
 cd supplement/lean/codex-lean
+python -I -B verify.py
 lake exe cache get
 lake env python -I -B replay.py
 ```
