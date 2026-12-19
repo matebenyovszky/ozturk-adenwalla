@@ -8,6 +8,10 @@ In a minimal covering system, deleting any one congruence leaves some integers u
 
 The paper also answers Öztürk’s question about splitting a modulus and Adenwalla’s question about deletion. Eight is the smallest input size for which a binary split can produce a reducible set. Starting at thirteen moduli, there are minimal non-irreducible sets for which no single deletion leaves the moduli of a minimal covering system.
 
+## Follow-up preprint
+
+[Deletion, periods and reciprocal sums in minimal covering systems](https://doi.org/10.5281/zenodo.25425745) gives written proofs of deletion results from these Lean supplements. It also bounds the period of a proper subset that itself admits a minimal cover and derives the reciprocal-sum distribution at maximum period from Pollard’s classification. The [article page](https://matebenyovszky.github.io/deletion-periods/) links to the PDF and reproducibility materials.
+
 ## What changed in version 2
 
 The [first version](https://doi.org/10.5281/zenodo.25182508) included 118 Lean modules. Version 2 preserves the mathematical statements and proofs in the paper and expands the Lean project to 283 modules. The additions cover the spectrum in Theorem 3, the exclusions in Theorem 18(2), the sharp threshold in Theorem 22 and the bounds in Theorem 25. The [statement map](supplement/lean/codex-lean/STATEMENTS.md) links to the corresponding Lean declarations. The [module inventory](supplement/lean/codex-lean/SOURCE-GROUPS.tsv) identifies the original and additional sources.
